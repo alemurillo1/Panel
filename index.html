@@ -108,7 +108,7 @@
         </div>
       </div>
 
-      <!-- Selector Sincronizado de Día + Fecha (ideal si pasas de las 00:00 hs) -->
+      <!-- Selector Sincronizado de Día + Fecha -->
       <div class="bg-slate-800/60 border border-slate-700/80 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="flex items-center justify-between sm:justify-start gap-2">
           <span class="text-[11px] text-slate-300 font-medium">📅 Día a registrar:</span>
@@ -151,7 +151,7 @@
     <!-- Formulario Principal del Día -->
     <section class="card p-4 space-y-5">
 
-      <!-- Tarjeta de Puntuación de Calidad del Día en Tiempo Real (Estilo Samsung Health) -->
+      <!-- Tarjeta de Puntuación de Calidad del Día en Tiempo Real -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2">
         <div class="flex justify-between items-center">
           <div>
@@ -168,7 +168,7 @@
         </div>
       </div>
       
-      <!-- 1. Sliders de Dimensiones (1 a 10) Optimizados para Pulgar -->
+      <!-- 1. Sliders de Dimensiones (1 a 10) -->
       <div class="space-y-3.5 text-xs bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">1. Escalas Clínicas del Día (1 a 10)</h2>
         
@@ -215,9 +215,12 @@
 
       <!-- 2. Matiz Emocional Específico -->
       <div class="space-y-2.5">
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-          2. ¿Cómo te sientes hoy? (Toca todas las que apliquen)
-        </label>
+        <div class="flex justify-between items-baseline gap-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            2. ¿Cómo te sientes hoy? (Toca todas las que apliquen)
+          </label>
+          <span class="text-[10px] text-slate-500">✕ borra etiqueta</span>
+        </div>
         
         <div class="space-y-2.5">
           <div>
@@ -237,7 +240,7 @@
             <option value="neg">Malestar</option>
             <option value="pos">Positivo</option>
           </select>
-          <button onclick="addCustomEmotion()" class="bg-slate-700 text-xs px-3 py-1.5 rounded-lg text-slate-200 font-medium">+</button>
+          <button onclick="addCustomEmotion()" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg text-slate-200 font-medium">+</button>
         </div>
       </div>
 
@@ -270,7 +273,7 @@
           <div class="mt-2 flex gap-1.5">
             <input id="customSideEffectInput" type="text" placeholder="Añadir efecto físico..." 
                    class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white flex-1">
-            <button onclick="addCustomSideEffect()" class="bg-slate-700 text-xs px-3 py-1.5 rounded-lg text-slate-200">+</button>
+            <button onclick="addCustomSideEffect()" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg text-slate-200">+</button>
           </div>
         </div>
 
@@ -280,7 +283,7 @@
           <div class="mt-2 flex gap-1.5">
             <input id="customTriggerInput" type="text" placeholder="Añadir disparador..." 
                    class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white flex-1">
-            <button onclick="addCustomTrigger()" class="bg-slate-700 text-xs px-3 py-1.5 rounded-lg text-slate-200">+</button>
+            <button onclick="addCustomTrigger()" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg text-slate-200">+</button>
           </div>
         </div>
       </div>
@@ -321,7 +324,7 @@
 
       <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
         <span>Toca cada letra del día para marcar o desmarcar.</span>
-        <button onclick="resetWeek()" class="text-rose-400 underline">Reiniciar semana</button>
+        <button onclick="resetWeek()" class="text-rose-400 hover:text-rose-300 underline">Reiniciar semana</button>
       </div>
     </div>
   </section>
@@ -496,6 +499,27 @@
 
   </section>
 
+  <!-- MODAL UNIVERSAL DE CONFIRMACIÓN PARA BORRAR / REINICIAR -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeConfirmModal()">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="bg-rose-500/20 text-rose-400 p-2 rounded-xl text-lg leading-none">⚠️</div>
+        <div class="space-y-1 flex-1">
+          <h3 id="confirmModalTitle" class="text-sm sm:text-base font-bold text-white">Confirmar acción</h3>
+          <p id="confirmModalMessage" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeConfirmModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-lg text-xs font-semibold transition">
+          Cancelar
+        </button>
+        <button type="button" id="confirmModalAcceptBtn" onclick="executeConfirmAction()" class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow">
+          Sí, confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
     const DAY_INITIALS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -528,6 +552,37 @@
     let sideEffects = JSON.parse(localStorage.getItem('hc_sideEffects_v5')) || defaultSideEffects;
     let triggers = JSON.parse(localStorage.getItem('hc_triggers_v5')) || defaultTriggers;
     let clinicalLogs = JSON.parse(localStorage.getItem('hc_logs_v5')) || defaultLogs;
+
+    // --- MODAL DE CONFIRMACIÓN UNIVERSAL ---
+    let pendingConfirmAction = null;
+
+    function openConfirmModal({ title, message, confirmLabel = 'Sí, confirmar', onConfirm }) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      document.getElementById('confirmModalAcceptBtn').textContent = confirmLabel;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function executeConfirmAction() {
+      const action = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof action === 'function') action();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     // 1. HORARIO PERSISTENTE DE TOMA
     function resolveInitialDoseTime() {
@@ -575,7 +630,6 @@
       return dateObj.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' });
     }
 
-    // Infiere la fecha YYYY-MM-DD de registros anteriores que aún no tenían isoDate
     function inferISODateFromLog(log) {
       if (log.isoDate) return log.isoDate;
       const monthMap = {
@@ -819,14 +873,14 @@
         if (!res.ok) throw new Error('Error HTTP');
         const data = await res.json();
         if (data) {
-          if (data.habits) habits = data.habits;
-          if (data.regimens) regimens = data.regimens;
+          if (Array.isArray(data.habits)) habits = data.habits;
+          if (Array.isArray(data.regimens)) regimens = data.regimens;
           if (data.activeRegimen) activeRegimen = data.activeRegimen;
-          if (data.negEmotions) negEmotions = data.negEmotions;
-          if (data.posEmotions) posEmotions = data.posEmotions;
-          if (data.sideEffects) sideEffects = data.sideEffects;
-          if (data.triggers) triggers = data.triggers;
-          if (data.clinicalLogs) clinicalLogs = data.clinicalLogs;
+          if (Array.isArray(data.negEmotions)) negEmotions = data.negEmotions;
+          if (Array.isArray(data.posEmotions)) posEmotions = data.posEmotions;
+          if (Array.isArray(data.sideEffects)) sideEffects = data.sideEffects;
+          if (Array.isArray(data.triggers)) triggers = data.triggers;
+          if (Array.isArray(data.clinicalLogs)) clinicalLogs = data.clinicalLogs;
           if (data.lastDoseTime) {
             lastDoseTime = data.lastDoseTime;
           } else {
@@ -858,7 +912,7 @@
     // --- ESQUEMAS FARMACOLÓGICOS ---
     function renderRegimens() {
       const select = document.getElementById('activeRegimenSelect');
-      select.innerHTML = regimens.map(r => `<option value="${r}" ${r === activeRegimen ? 'selected' : ''}>${r}</option>`).join('');
+      select.innerHTML = regimens.map(r => `<option value="${escapeHtml(r)}" ${r === activeRegimen ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('');
       syncAdherenceWithRegimen();
       populateFilterDropdowns();
     }
@@ -924,10 +978,10 @@
         card.className = 'bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5';
         card.innerHTML = `
           <div class="flex justify-between items-center gap-2">
-            <span class="font-semibold text-slate-100 text-xs sm:text-sm">${h.name}</span>
+            <span class="font-semibold text-slate-100 text-xs sm:text-sm">${escapeHtml(h.name)}</span>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${streak >= 3 ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300'}">🔥 ${streak}d</span>
-              <button onclick="deleteHabit(${hIndex})" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>
+              <button onclick="deleteHabit(${hIndex})" title="Eliminar hábito" class="text-slate-500 hover:text-rose-400 text-xs px-1.5 py-1">✕</button>
             </div>
           </div>
           <div class="flex justify-between items-center gap-1 pt-1">
@@ -961,18 +1015,34 @@
     }
 
     function deleteHabit(index) {
-      habits.splice(index, 1);
-      saveState();
-      renderHabits();
+      const habit = habits[index];
+      if (!habit) return;
+      openConfirmModal({
+        title: 'Eliminar hábito',
+        message: `¿Seguro que deseas eliminar el hábito "${habit.name}" de tu lista semanal?`,
+        confirmLabel: 'Sí, eliminar',
+        onConfirm: () => {
+          habits.splice(index, 1);
+          saveState();
+          renderHabits();
+        }
+      });
     }
 
     function resetWeek() {
-      habits.forEach(h => h.days = [false, false, false, false, false, false, false]);
-      saveState();
-      renderHabits();
+      openConfirmModal({
+        title: 'Reiniciar semana de hábitos',
+        message: '¿Seguro que deseas reiniciar la semana? Se desmarcarán todos los días (L–D) de tus hábitos actuales. Los porcentajes ya guardados en tu Bitácora no se pierden.',
+        confirmLabel: 'Sí, reiniciar semana',
+        onConfirm: () => {
+          habits.forEach(h => h.days = [false, false, false, false, false, false, false]);
+          saveState();
+          renderHabits();
+        }
+      });
     }
 
-    // --- SLIDERS, EMOCIONES, EFECTOS Y DISPARADORES ---
+    // --- SLIDERS, EMOCIONES, EFECTOS Y DISPARADORES (CON BORRADO Y CONFIRMACIÓN) ---
     function updateSliderLabels() {
       document.getElementById('valMood').textContent = document.getElementById('sliderMood').value + '/10';
       document.getElementById('valSleep').textContent = document.getElementById('sliderSleep').value + '/10';
@@ -980,6 +1050,32 @@
       document.getElementById('valObsessions').textContent = document.getElementById('sliderObsessions').value + '/10';
       document.getElementById('valRumination').textContent = document.getElementById('sliderRumination').value + '/10';
       updateLiveScorePreview();
+    }
+
+    function createDeletableChip({ label, isActive, wrapperClass, deleteClass, onToggle, onDelete }) {
+      const chip = document.createElement('div');
+      chip.className = `inline-flex items-center rounded-full border transition overflow-hidden ${wrapperClass}`;
+
+      const selectBtn = document.createElement('button');
+      selectBtn.type = 'button';
+      selectBtn.className = 'text-xs pl-3 pr-2 py-1.5 leading-none focus:outline-none';
+      selectBtn.textContent = label;
+      selectBtn.onclick = onToggle;
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.title = `Eliminar "${label}"`;
+      delBtn.setAttribute('aria-label', `Eliminar ${label}`);
+      delBtn.className = `text-[11px] pl-1.5 pr-2.5 py-1.5 leading-none border-l transition focus:outline-none ${deleteClass}`;
+      delBtn.textContent = '✕';
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        onDelete();
+      };
+
+      chip.appendChild(selectBtn);
+      chip.appendChild(delBtn);
+      return chip;
     }
 
     function renderEmotions() {
@@ -990,31 +1086,62 @@
 
       negEmotions.forEach(em => {
         const isActive = selectedEmotions.has(em);
-        const btn = document.createElement('button');
-        btn.className = `emotion-neg text-xs px-3 py-1.5 rounded-full border border-rose-800/60 text-rose-200 transition ${isActive ? 'active' : 'bg-rose-950/30'}`;
-        btn.textContent = em;
-        btn.onclick = () => {
-          if (selectedEmotions.has(em)) selectedEmotions.delete(em);
-          else selectedEmotions.add(em);
-          renderEmotions();
-        };
-        negContainer.appendChild(btn);
+        const chip = createDeletableChip({
+          label: em,
+          isActive,
+          wrapperClass: `emotion-neg border-rose-800/60 text-rose-200 ${isActive ? 'active' : 'bg-rose-950/30'}`,
+          deleteClass: isActive
+            ? 'border-white/25 text-white/80 hover:text-white hover:bg-black/20'
+            : 'border-rose-800/40 text-rose-300/60 hover:text-rose-200 hover:bg-rose-900/40',
+          onToggle: () => {
+            if (selectedEmotions.has(em)) selectedEmotions.delete(em);
+            else selectedEmotions.add(em);
+            renderEmotions();
+          },
+          onDelete: () => deleteEmotion('neg', em)
+        });
+        negContainer.appendChild(chip);
       });
 
       posEmotions.forEach(em => {
         const isActive = selectedEmotions.has(em);
-        const btn = document.createElement('button');
-        btn.className = `emotion-pos text-xs px-3 py-1.5 rounded-full border border-emerald-800/60 text-emerald-200 transition ${isActive ? 'active' : 'bg-emerald-950/30'}`;
-        btn.textContent = em;
-        btn.onclick = () => {
-          if (selectedEmotions.has(em)) selectedEmotions.delete(em);
-          else selectedEmotions.add(em);
-          renderEmotions();
-        };
-        posContainer.appendChild(btn);
+        const chip = createDeletableChip({
+          label: em,
+          isActive,
+          wrapperClass: `emotion-pos border-emerald-800/60 text-emerald-200 ${isActive ? 'active' : 'bg-emerald-950/30'}`,
+          deleteClass: isActive
+            ? 'border-white/25 text-white/80 hover:text-white hover:bg-black/20'
+            : 'border-emerald-800/40 text-emerald-300/60 hover:text-emerald-200 hover:bg-emerald-900/40',
+          onToggle: () => {
+            if (selectedEmotions.has(em)) selectedEmotions.delete(em);
+            else selectedEmotions.add(em);
+            renderEmotions();
+          },
+          onDelete: () => deleteEmotion('pos', em)
+        });
+        posContainer.appendChild(chip);
       });
 
       populateFilterDropdowns();
+    }
+
+    function deleteEmotion(type, val) {
+      const sectionName = type === 'neg' ? 'Tensión / Disforia / Malestar' : 'Bienestar / Ánimo Elevado';
+      openConfirmModal({
+        title: 'Eliminar palabra clave',
+        message: `¿Seguro que deseas eliminar "${val}" de "${sectionName}"? Los días ya guardados en tu Bitácora no se verán afectados.`,
+        confirmLabel: 'Sí, eliminar',
+        onConfirm: () => {
+          if (type === 'neg') {
+            negEmotions = negEmotions.filter(item => item !== val);
+          } else {
+            posEmotions = posEmotions.filter(item => item !== val);
+          }
+          selectedEmotions.delete(val);
+          saveState();
+          renderEmotions();
+        }
+      });
     }
 
     function addCustomEmotion() {
@@ -1035,28 +1162,47 @@
       container.innerHTML = '';
       sideEffects.forEach(se => {
         const isActive = selectedSideEffects.has(se);
-        const btn = document.createElement('button');
-        btn.className = `sideeffect-chip text-xs px-2.5 py-1 rounded-full border border-slate-700 text-slate-300 transition ${isActive ? 'active' : 'bg-slate-800/60'}`;
-        btn.textContent = se;
-        btn.onclick = () => {
-          if (selectedSideEffects.has(se)) selectedSideEffects.delete(se);
-          else selectedSideEffects.add(se);
+        const chip = createDeletableChip({
+          label: se,
+          isActive,
+          wrapperClass: `sideeffect-chip border-slate-700 text-slate-300 ${isActive ? 'active' : 'bg-slate-800/60'}`,
+          deleteClass: isActive
+            ? 'border-slate-900/25 text-slate-900/75 hover:text-slate-950 hover:bg-black/10'
+            : 'border-slate-700/80 text-slate-400/70 hover:text-rose-300 hover:bg-slate-700/60',
+          onToggle: () => {
+            if (selectedSideEffects.has(se)) selectedSideEffects.delete(se);
+            else selectedSideEffects.add(se);
+            renderSideEffects();
+          },
+          onDelete: () => deleteSideEffect(se)
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function deleteSideEffect(val) {
+      openConfirmModal({
+        title: 'Eliminar efecto físico',
+        message: `¿Seguro que deseas eliminar "${val}" de la lista de Efectos físicos? Los días ya guardados en tu Bitácora no se verán afectados.`,
+        confirmLabel: 'Sí, eliminar',
+        onConfirm: () => {
+          sideEffects = sideEffects.filter(item => item !== val);
+          selectedSideEffects.delete(val);
+          saveState();
           renderSideEffects();
-        };
-        container.appendChild(btn);
+        }
       });
     }
 
     function addCustomSideEffect() {
       const input = document.getElementById('customSideEffectInput');
       const val = input.value.trim();
-      if (val && !sideEffects.includes(val)) {
-        sideEffects.push(val);
-        selectedSideEffects.add(val);
-        input.value = '';
-        saveState();
-        renderSideEffects();
-      }
+      if (!val) return;
+      if (!sideEffects.includes(val)) sideEffects.push(val);
+      selectedSideEffects.add(val);
+      input.value = '';
+      saveState();
+      renderSideEffects();
     }
 
     function renderTriggers() {
@@ -1064,28 +1210,47 @@
       container.innerHTML = '';
       triggers.forEach(t => {
         const isActive = selectedTriggers.has(t);
-        const btn = document.createElement('button');
-        btn.className = `trigger-chip text-xs px-2.5 py-1 rounded-full border border-slate-700 text-slate-300 transition ${isActive ? 'active' : 'bg-slate-800/60'}`;
-        btn.textContent = t;
-        btn.onclick = () => {
-          if (selectedTriggers.has(t)) selectedTriggers.delete(t);
-          else selectedTriggers.add(t);
+        const chip = createDeletableChip({
+          label: t,
+          isActive,
+          wrapperClass: `trigger-chip border-slate-700 text-slate-300 ${isActive ? 'active' : 'bg-slate-800/60'}`,
+          deleteClass: isActive
+            ? 'border-white/25 text-white/80 hover:text-white hover:bg-black/20'
+            : 'border-slate-700/80 text-slate-400/70 hover:text-rose-300 hover:bg-slate-700/60',
+          onToggle: () => {
+            if (selectedTriggers.has(t)) selectedTriggers.delete(t);
+            else selectedTriggers.add(t);
+            renderTriggers();
+          },
+          onDelete: () => deleteTrigger(t)
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function deleteTrigger(val) {
+      openConfirmModal({
+        title: 'Eliminar disparador',
+        message: `¿Seguro que deseas eliminar "${val}" de la lista de Disparadores rápidos? Los días ya guardados en tu Bitácora no se verán afectados.`,
+        confirmLabel: 'Sí, eliminar',
+        onConfirm: () => {
+          triggers = triggers.filter(item => item !== val);
+          selectedTriggers.delete(val);
+          saveState();
           renderTriggers();
-        };
-        container.appendChild(btn);
+        }
       });
     }
 
     function addCustomTrigger() {
       const input = document.getElementById('customTriggerInput');
       const val = input.value.trim();
-      if (val && !triggers.includes(val)) {
-        triggers.push(val);
-        selectedTriggers.add(val);
-        input.value = '';
-        saveState();
-        renderTriggers();
-      }
+      if (!val) return;
+      if (!triggers.includes(val)) triggers.push(val);
+      selectedTriggers.add(val);
+      input.value = '';
+      saveState();
+      renderTriggers();
     }
 
     // --- GUARDAR REGISTRO DIARIO ---
@@ -1150,13 +1315,22 @@
     }
 
     function deleteLog(id) {
-      if (!confirm('¿Eliminar este registro de la bitácora?')) return;
-      clinicalLogs = clinicalLogs.filter(l => l.id !== id);
-      saveState();
-      updateAllAnalytics();
+      const target = clinicalLogs.find(l => l.id === id);
+      const label = target ? `${target.dayName || ''} ${target.date || ''}`.trim() : 'este día';
+      openConfirmModal({
+        title: 'Eliminar día de la Bitácora',
+        message: `¿Seguro que deseas borrar permanentemente el registro del ${label}? Esta acción no se puede deshacer.`,
+        confirmLabel: 'Sí, borrar día',
+        onConfirm: () => {
+          clinicalLogs = clinicalLogs.filter(l => l.id !== id);
+          if (editingLogId === id) editingLogId = null;
+          saveState();
+          updateAllAnalytics();
+        }
+      });
     }
 
-    // --- 4. EDICIÓN RÁPIDA DE FECHA Y DATOS EN TARJETAS DE LA BITÁCORA ---
+    // --- EDICIÓN RÁPIDA DE FECHA Y DATOS EN TARJETAS DE LA BITÁCORA ---
     function toggleEditLog(id) {
       editingLogId = (editingLogId === id) ? null : id;
       renderClinicalHistory();
@@ -1225,9 +1399,9 @@
       if (emotionSelect) {
         emotionSelect.innerHTML = `<option value="ALL">Todas las emociones</option>` +
           `<optgroup label="Tensión / Malestar">` +
-          negEmotions.map(e => `<option value="${e}">${e}</option>`).join('') +
+          negEmotions.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('') +
           `</optgroup><optgroup label="Bienestar / Ánimo Elevado">` +
-          posEmotions.map(e => `<option value="${e}">${e}</option>`).join('') +
+          posEmotions.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('') +
           `</optgroup>`;
         emotionSelect.value = [...negEmotions, ...posEmotions].includes(currentEm) ? currentEm : 'ALL';
       }
@@ -1236,7 +1410,7 @@
       const currentReg = regimenSelect ? regimenSelect.value : 'ALL';
       if (regimenSelect) {
         regimenSelect.innerHTML = `<option value="ALL">Todos los esquemas</option>` +
-          regimens.map(r => `<option value="${r}">${r}</option>`).join('');
+          regimens.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
         regimenSelect.value = regimens.includes(currentReg) ? currentReg : 'ALL';
       }
     }
@@ -1250,7 +1424,14 @@
     }
 
     function filterByEmotionQuick(emotionName) {
-      document.getElementById('filterEmotionSelect').value = emotionName;
+      const select = document.getElementById('filterEmotionSelect');
+      if (![...select.options].some(o => o.value === emotionName)) {
+        const opt = document.createElement('option');
+        opt.value = emotionName;
+        opt.textContent = emotionName;
+        select.appendChild(opt);
+      }
+      select.value = emotionName;
       switchTab('history');
     }
 
@@ -1323,7 +1504,7 @@
         ? '<tr><td colspan="10" class="py-4 text-center text-slate-500 italic">Guarda al menos un registro diario.</td></tr>'
         : averages.map(a => `
           <tr class="hover:bg-slate-800/40">
-            <td class="py-2.5 pr-2 font-semibold text-white">${a.name}</td>
+            <td class="py-2.5 pr-2 font-semibold text-white">${escapeHtml(a.name)}</td>
             <td class="py-2.5 px-1 text-center text-slate-400">${a.count}d</td>
             <td class="py-2.5 px-1 text-center font-extrabold text-white">${a.score}</td>
             <td class="py-2.5 px-1 text-center font-bold text-emerald-400">${a.mood}</td>
@@ -1331,8 +1512,8 @@
             <td class="py-2.5 px-1 text-center font-bold text-amber-400">${a.anxiety}</td>
             <td class="py-2.5 px-1 text-center font-bold text-rose-400">${a.obsessions}</td>
             <td class="py-2.5 px-1 text-center font-bold text-purple-400">${a.rumination}</td>
-            <td class="py-2.5 pl-2 text-[11px] text-indigo-300">${a.topEmotions}</td>
-            <td class="py-2.5 pl-2 text-[11px] text-amber-300/90">${a.topSideEffects}</td>
+            <td class="py-2.5 pl-2 text-[11px] text-indigo-300">${escapeHtml(a.topEmotions)}</td>
+            <td class="py-2.5 pl-2 text-[11px] text-amber-300/90">${escapeHtml(a.topSideEffects)}</td>
           </tr>
         `).join('');
 
@@ -1421,7 +1602,7 @@
             <div class="flex justify-between items-center border-b border-slate-700 pb-1.5">
               <span class="font-bold text-sky-300">✏️ Corregir Fecha / Datos</span>
               <span id="editPreview_${log.id}" class="text-[11px] font-bold text-emerald-300 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
-                ${log.dayName || ''}, ${log.date || ''}
+                ${escapeHtml(log.dayName || '')}, ${escapeHtml(log.date || '')}
               </span>
             </div>
 
@@ -1442,13 +1623,13 @@
               </div>
               <div>
                 <label class="text-[10px] text-slate-400 block mb-0.5">Nota clínica:</label>
-                <input id="editNote_${log.id}" type="text" value="${(log.note || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2 py-1 text-xs">
+                <input id="editNote_${log.id}" type="text" value="${escapeHtml(log.note || '')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2 py-1 text-xs">
               </div>
             </div>
 
             <div>
               <label class="text-[10px] text-slate-400 block mb-0.5">Evento relevante del día:</label>
-              <textarea id="editEvent_${log.id}" rows="2" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 text-xs">${log.eventText || ''}</textarea>
+              <textarea id="editEvent_${log.id}" rows="2" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 text-xs">${escapeHtml(log.eventText || '')}</textarea>
             </div>
 
             <div class="flex justify-end gap-2 pt-1">
@@ -1467,17 +1648,18 @@
               ${log.emotions.map(em => {
                 const isPos = posEmotions.includes(em);
                 const badgeClass = isPos ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
-                return `<button onclick="filterByEmotionQuick('${em}')" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeClass}">${em}</button>`;
+                const jsSafe = em.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `<button onclick="filterByEmotionQuick('${jsSafe}')" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(em)}</button>`;
               }).join('')}
             </div>` : '';
 
         const eventHtml = log.eventText
           ? `<div class="mt-2.5 p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-500/30 space-y-1">
               <div class="flex justify-between items-center gap-1">
-                <span class="text-[10px] font-bold uppercase text-indigo-300">📌 ${log.dayName || 'Evento'}</span>
-                <span class="text-[10px] px-2 py-0.5 rounded border ${getImpactBadgeColor(log.eventImpact)}">${log.eventImpact || ''}</span>
+                <span class="text-[10px] font-bold uppercase text-indigo-300">📌 ${escapeHtml(log.dayName || 'Evento')}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded border ${getImpactBadgeColor(log.eventImpact)}">${escapeHtml(log.eventImpact || '')}</span>
               </div>
-              <p class="text-xs text-slate-200 leading-relaxed">"${log.eventText}"</p>
+              <p class="text-xs text-slate-200 leading-relaxed">"${escapeHtml(log.eventText)}"</p>
             </div>` : '';
 
         return `
@@ -1485,12 +1667,12 @@
             <div>
               <div class="flex justify-between items-start gap-2">
                 <div>
-                  <span class="text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded inline-block">${log.regimen}</span>
-                  <span class="text-[10px] text-slate-400 mt-1 block">🕒 Toma: ${log.doseTime || '-'} (${log.adherence || 'Registrado'})</span>
+                  <span class="text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded inline-block">${escapeHtml(log.regimen)}</span>
+                  <span class="text-[10px] text-slate-400 mt-1 block">🕒 Toma: ${escapeHtml(log.doseTime || '-')} (${escapeHtml(log.adherence || 'Registrado')})</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <div class="text-right mr-1">
-                    <span class="text-xs font-bold text-white block">${log.dayName || ''} ${log.date}</span>
+                    <span class="text-xs font-bold text-white block">${escapeHtml(log.dayName || '')} ${escapeHtml(log.date || '')}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border inline-block mt-0.5 ${scoreStyle.badgeClass}">
                       Puntuación: ${dayScore}
                     </span>
@@ -1526,11 +1708,11 @@
 
               ${log.sideEffects && log.sideEffects.length > 0 ? `
                 <div class="flex flex-wrap gap-1 mt-2">
-                  ${log.sideEffects.map(se => `<span class="text-[10px] bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30">⚕️ ${se}</span>`).join('')}
+                  ${log.sideEffects.map(se => `<span class="text-[10px] bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30">⚕️ ${escapeHtml(se)}</span>`).join('')}
                 </div>
               ` : ''}
             </div>
-            ${log.note ? `<p class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-1.5 italic">Nota: "${log.note}"</p>` : ''}
+            ${log.note ? `<p class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-1.5 italic">Nota: "${escapeHtml(log.note)}"</p>` : ''}
           </div>
         `;
       }).join('');
@@ -1570,35 +1752,50 @@
       reader.onload = function(e) {
         try {
           const data = JSON.parse(e.target.result);
-          if (data.habits) habits = data.habits;
-          if (data.regimens) regimens = data.regimens;
-          if (data.activeRegimen) activeRegimen = data.activeRegimen;
-          if (data.negEmotions) negEmotions = data.negEmotions;
-          if (data.posEmotions) posEmotions = data.posEmotions;
-          if (data.sideEffects) sideEffects = data.sideEffects;
-          if (data.triggers) triggers = data.triggers;
-          if (data.clinicalLogs) clinicalLogs = data.clinicalLogs;
-          if (data.lastDoseTime) {
-            lastDoseTime = data.lastDoseTime;
-            document.getElementById('doseTimeInput').value = lastDoseTime;
-          }
-          saveState();
-          renderRegimens(); renderHabits(); renderEmotions(); renderSideEffects(); renderTriggers(); updateAllAnalytics();
-          alert('Respaldo restaurado correctamente.');
-        } catch (err) { alert('Archivo JSON inválido.'); }
+          openConfirmModal({
+            title: 'Restaurar respaldo JSON',
+            message: `¿Seguro que deseas restaurar "${file.name}"? Esto reemplazará los datos actuales de tu panel y se sincronizará con la nube.`,
+            confirmLabel: 'Sí, restaurar',
+            onConfirm: () => {
+              if (Array.isArray(data.habits)) habits = data.habits;
+              if (Array.isArray(data.regimens)) regimens = data.regimens;
+              if (data.activeRegimen) activeRegimen = data.activeRegimen;
+              if (Array.isArray(data.negEmotions)) negEmotions = data.negEmotions;
+              if (Array.isArray(data.posEmotions)) posEmotions = data.posEmotions;
+              if (Array.isArray(data.sideEffects)) sideEffects = data.sideEffects;
+              if (Array.isArray(data.triggers)) triggers = data.triggers;
+              if (Array.isArray(data.clinicalLogs)) clinicalLogs = data.clinicalLogs;
+              if (data.lastDoseTime) {
+                lastDoseTime = data.lastDoseTime;
+                document.getElementById('doseTimeInput').value = lastDoseTime;
+              }
+              saveState();
+              renderRegimens(); renderHabits(); renderEmotions(); renderSideEffects(); renderTriggers(); updateAllAnalytics();
+              alert('Respaldo restaurado correctamente.');
+            }
+          });
+        } catch (err) {
+          alert('Archivo JSON inválido.');
+        }
       };
       reader.readAsText(file);
       event.target.value = '';
     }
 
     function clearAllData() {
-      if (!confirm('¿Deseas borrar todos los registros para empezar desde cero?')) return;
-      clinicalLogs = [];
-      habits.forEach(h => h.days = [false, false, false, false, false, false, false]);
-      regimens = ['Sin medicación'];
-      activeRegimen = 'Sin medicación';
-      saveState();
-      renderRegimens(); renderHabits(); updateAllAnalytics();
+      openConfirmModal({
+        title: 'Borrar todos los datos',
+        message: '¿Seguro que deseas borrar TODOS tus registros de la Bitácora, reiniciar los hábitos y restablecer los esquemas para empezar desde cero? Esta acción no se puede deshacer.',
+        confirmLabel: 'Sí, borrar todo',
+        onConfirm: () => {
+          clinicalLogs = [];
+          habits.forEach(h => h.days = [false, false, false, false, false, false, false]);
+          regimens = ['Sin medicación'];
+          activeRegimen = 'Sin medicación';
+          saveState();
+          renderRegimens(); renderHabits(); updateAllAnalytics();
+        }
+      });
     }
 
     // Inicializar
