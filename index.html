@@ -2,33 +2,34 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="dark only">
   <meta name="supported-color-schemes" content="dark only">
   <meta name="theme-color" content="#0b152a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Mi Panel Clínico y Hábitos</title>
+  <meta name="apple-mobile-web-app-title" content="Panel Clínico">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Panel Clínico</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       color-scheme: dark only;
-      --bg-top: #0e1d3b;
-      --bg-mid: #0b1120;
-      --bg-bot: #070a12;
-      --card-bg: #151e30;
-      --card-bg-2: #1c273e;
-      --card-border: rgba(148, 163, 184, 0.16);
-      --pill-bg: rgba(30, 41, 66, 0.78);
+      --bg-top: #0d1d3d;
+      --bg-mid: #070b14;
+      --bg-bot: #03050a;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --pill-bg: rgba(255, 255, 255, 0.08);
       --text-main: #ffffff;
-      --text-soft: #cbd5e1;
       --ambient-rgb: 59, 130, 246;
     }
 
     html, body {
-      background-color: #090e1a;
+      background-color: #050811;
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "SamsungOne", "Segoe UI", Roboto, system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -37,51 +38,51 @@
 
     body {
       min-height: 100vh;
-      padding-bottom: 3rem;
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
       background-image:
-        radial-gradient(ellipse 100% 340px at 50% -30px, rgba(var(--ambient-rgb), 0.28), transparent 72%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 36%, var(--bg-bot) 100%);
+        radial-gradient(ellipse 105% 360px at 50% -40px, rgba(var(--ambient-rgb), 0.34), transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 34%, var(--bg-bot) 100%);
       background-attachment: fixed;
     }
 
     .sh-card {
-      background: linear-gradient(180deg, rgba(28, 39, 62, 0.92) 0%, rgba(19, 27, 45, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(22, 30, 48, 0.92) 0%, rgba(14, 19, 32, 0.96) 100%);
       border: 1px solid var(--card-border);
       border-radius: 1.65rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .sh-subcard {
-      background-color: rgba(25, 36, 58, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background-color: rgba(20, 28, 45, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 1.15rem;
     }
 
     .sh-pill {
       background-color: var(--pill-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 9999px;
     }
 
     .sh-input {
-      background-color: #1a243a;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background-color: rgba(15, 23, 40, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       color: #ffffff;
       border-radius: 0.95rem;
     }
     .sh-input:focus {
       outline: none;
       border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
     }
 
-    /* Top Translucent Navigation Bar (Samsung Health Style) */
+    /* Barra Superior Translúcida (Samsung Health One UI) */
     .sh-top-nav {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .nav-btn {
@@ -90,18 +91,18 @@
     }
     .nav-btn.active {
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.52), rgba(14, 165, 233, 0.42));
-      border: 1px solid rgba(125, 211, 252, 0.42);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.58), rgba(14, 165, 233, 0.45));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
-    /* Floating Mini Score Pill on Scroll */
+    /* Cápsula Flotante con Mini-Anillo al Scrollear */
     #floatingScoreBar {
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
     #floatingScoreBar.bar-hidden {
@@ -110,13 +111,13 @@
       pointer-events: none;
     }
 
-    /* Custom Colorful Range Sliders */
+    /* Deslizadores Coloridos */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       height: 10px;
       border-radius: 9999px;
-      background: #2b3854;
+      background: #23304a;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
@@ -127,23 +128,33 @@
       border-radius: 50%;
       background: #ffffff;
       border: 3.5px solid currentColor;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
       transition: transform 0.12s ease;
     }
     input[type="range"]::-webkit-slider-thumb:active {
       transform: scale(1.16);
     }
 
-    /* Colorful Chip States */
-    .emotion-neg.active { background-color: #e11d48; color: #ffffff; border-color: #fda4af; font-weight: 700; box-shadow: 0 3px 10px rgba(225, 29, 72, 0.35); }
-    .emotion-pos.active { background-color: #16a34a; color: #ffffff; border-color: #86efac; font-weight: 700; box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35); }
-    .trigger-chip.active { background-color: #2563eb; color: #ffffff; border-color: #93c5fd; font-weight: 700; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35); }
-    .sideeffect-chip.active { background-color: #f59e0b; color: #09090b; border-color: #fde68a; font-weight: 700; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35); }
-    .series-chip.active { background-color: rgba(59, 130, 246, 0.25); color: #ffffff; border-color: rgba(147, 197, 253, 0.5); }
+    /* Resaltado cuando falta completar una escala */
+    .slider-missing-highlight {
+      border-radius: 1rem;
+      padding: 0.5rem 0.65rem;
+      margin: -0.5rem -0.65rem;
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75);
+      transition: all 0.3s ease;
+    }
 
-    /* Arc Animations */
+    /* Chips Coloridos */
+    .emotion-neg.active { background-color: #e11d48; color: #ffffff; border-color: #fda4af; font-weight: 700; box-shadow: 0 3px 12px rgba(225, 29, 72, 0.4); }
+    .emotion-pos.active { background-color: #16a34a; color: #ffffff; border-color: #86efac; font-weight: 700; box-shadow: 0 3px 12px rgba(22, 163, 74, 0.4); }
+    .trigger-chip.active { background-color: #2563eb; color: #ffffff; border-color: #93c5fd; font-weight: 700; box-shadow: 0 3px 12px rgba(37, 99, 235, 0.4); }
+    .sideeffect-chip.active { background-color: #f59e0b; color: #09090b; border-color: #fde68a; font-weight: 700; box-shadow: 0 3px 12px rgba(245, 158, 11, 0.4); }
+    .series-chip.active { background-color: rgba(59, 130, 246, 0.25); color: #ffffff; border-color: rgba(147, 197, 253, 0.55); }
+
+    /* Animaciones de Anillos */
     #heroArcFill, #miniArcFill, #contrastArcFill {
-      transition: stroke-dashoffset 0.4s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+      transition: stroke-dashoffset 0.38s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
     }
 
     /* Toast */
@@ -156,7 +167,7 @@
       pointer-events: none;
     }
 
-    /* Print / PDF Styles */
+    /* Impresión / PDF */
     @media print {
       :root, html, body {
         color-scheme: light !important;
@@ -176,11 +187,11 @@
 </head>
 <body class="max-w-4xl mx-auto px-3.5 pt-3.5 md:p-6 space-y-4">
 
-  <!-- CÁPSULA FLOTANTE CON MINI-ANILLO (APARECE AL SCROLLEAR EN HOY) -->
+  <!-- CÁPSULA FLOTANTE CON MINI-ANILLO (AL SCROLLEAR EN HOY) -->
   <button type="button" id="floatingScoreBar" onclick="scrollToHeroScore()" class="bar-hidden fixed top-2.5 left-1/2 -translate-x-1/2 z-50 rounded-full pl-2.5 pr-4 py-1.5 flex items-center gap-3 max-w-[94vw]">
     <div class="relative w-10 h-9 flex items-center justify-center shrink-0">
       <svg viewBox="0 0 44 40" class="w-10 h-9 overflow-visible">
-        <path d="M 8.14 30 A 16 16 0 1 1 35.86 30" fill="none" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 8.14 30 A 16 16 0 1 1 35.86 30" fill="none" stroke="#283550" stroke-width="4.5" stroke-linecap="round" />
         <path id="miniArcFill" d="M 8.14 30 A 16 16 0 1 1 35.86 30" fill="none" stroke="#64748b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="67.02" stroke-dashoffset="67.02" />
       </svg>
       <span id="miniScoreNumber" class="absolute inset-0 flex items-center justify-center pt-1 text-xs font-extrabold text-white">—</span>
@@ -190,27 +201,27 @@
         <span id="miniScoreLabel" class="text-xs font-extrabold text-slate-300">Sin evaluar</span>
         <span id="miniDeltaBadge" class="inline-flex items-center"></span>
       </div>
-      <span id="miniProgressText" class="text-[10px] text-slate-300 font-medium">0/6 escalas · Toca para subir</span>
+      <span id="miniProgressText" class="text-[10px] text-slate-300 font-medium">0 de 6 escalas · Toca para subir</span>
     </div>
   </button>
 
-  <!-- ENCABEZADO SUPERIOR -->
+  <!-- ENCABEZADO -->
   <header class="flex justify-between items-center">
     <div>
       <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-white leading-tight">Panel Clínico</h1>
-      <p id="headerSubtitle" class="text-xs text-sky-300/90 font-medium">Esquema activo</p>
+      <p id="headerSubtitle" class="text-xs text-sky-300 font-medium">Esquema activo</p>
     </div>
     <div class="flex items-center gap-2">
-      <button type="button" onclick="syncFromCloud(true)" id="btnQuickSync" title="Sincronizar ahora" class="hidden sh-pill w-9 h-9 flex items-center justify-center text-sm text-sky-300 hover:bg-white/10 active:scale-95 transition">
+      <button type="button" onclick="confirmSyncFromCloud()" id="btnQuickSync" title="Descargar desde la nube" class="hidden sh-pill w-9 h-9 flex items-center justify-center text-sm text-sky-300 hover:bg-white/15 active:scale-95 transition">
         🔄
       </button>
-      <button type="button" onclick="switchTab('cloud')" id="cloudStatusBadge" class="sh-pill text-xs font-bold px-3.5 py-2 text-white flex items-center gap-1.5 hover:bg-white/10 transition">
+      <button type="button" onclick="switchTab('cloud')" id="cloudStatusBadge" class="sh-pill text-xs font-bold px-3.5 py-2 text-white flex items-center gap-1.5 hover:bg-white/15 transition">
         <span>📱</span><span>Local</span>
       </button>
     </div>
   </header>
 
-  <!-- BARRA DE NAVEGACIÓN SUPERIOR TRANSLÚCIDA (ESTILO SAMSUNG HEALTH) -->
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR TRANSLÚCIDA -->
   <nav class="sh-top-nav rounded-full p-1.5">
     <div class="grid grid-cols-5 gap-1">
       <button type="button" onclick="switchTab('today')" id="tab-today" class="nav-btn active rounded-full py-2 px-1 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 border border-transparent">
@@ -259,18 +270,15 @@
 
     <!-- HERO: ANILLO CIRCULAR RODEANDO EL PUNTAJE + COMPARATIVA + INSIGHT -->
     <section id="heroScoreCard" class="sh-card p-5 relative overflow-hidden">
-      <div id="heroGlowOverlay" class="pointer-events-none absolute inset-0 opacity-30 transition-all duration-500"></div>
+      <div id="heroGlowOverlay" class="pointer-events-none absolute inset-0 opacity-35 transition-all duration-500"></div>
 
       <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-        <!-- Anillo Principal con el Puntaje ADENTRO (Estilo Puntuación del Sueño) -->
+        <!-- Anillo Principal con el Puntaje ADENTRO -->
         <div class="relative w-40 h-36 flex items-center justify-center shrink-0">
           <svg viewBox="0 0 140 124" class="w-40 h-36 overflow-visible">
-            <!-- Pista de fondo del arco -->
-            <path d="M 24.97 94 A 52 52 0 1 1 115.03 94" fill="none" stroke="#2c3a57" stroke-width="12" stroke-linecap="round" />
-            <!-- Arco de progreso -->
+            <path d="M 24.97 94 A 52 52 0 1 1 115.03 94" fill="none" stroke="#23304a" stroke-width="12" stroke-linecap="round" />
             <path id="heroArcFill" d="M 24.97 94 A 52 52 0 1 1 115.03 94" fill="none" stroke="#64748b" stroke-width="12" stroke-linecap="round" stroke-dasharray="217.82" stroke-dashoffset="217.82" />
-            <!-- Resplandor + Punto luminoso en la punta del arco -->
-            <circle id="heroArcDotGlow" cx="24.97" cy="94" r="10" fill="#64748b" opacity="0" />
+            <circle id="heroArcDotGlow" cx="24.97" cy="94" r="10.5" fill="#64748b" opacity="0" />
             <circle id="heroArcDot" cx="24.97" cy="94" r="5.5" fill="#ffffff" stroke="#64748b" stroke-width="2.5" opacity="0" />
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center pt-3 text-center">
@@ -279,12 +287,12 @@
           </div>
         </div>
 
-        <!-- Panel Derecho: Estado, Flecha Comparativa e Insight -->
+        <!-- Panel Derecho -->
         <div class="flex-1 w-full text-center sm:text-left space-y-2">
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span class="text-[11px] uppercase tracking-wider font-bold text-slate-300">Puntuación del día</span>
             <span id="heroStatusBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-700/80 text-slate-200 border border-slate-500/40">
-              0/6 evaluadas
+              0 de 6
             </span>
           </div>
 
@@ -292,31 +300,29 @@
 
           <div class="pt-1 border-t border-white/10">
             <p id="liveInsightTitle" class="text-xs font-extrabold text-white">Día listo para registrar</p>
-            <p id="liveInsightText" class="text-xs text-slate-200 leading-relaxed mt-0.5">Mueve o toca las 6 escalas de abajo para calcular tu puntuación de hoy.</p>
+            <p id="liveInsightText" class="text-xs text-slate-200 leading-relaxed mt-0.5">Desliza o toca las 6 escalas de abajo para ir llenando tu puntuación.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. LOS 6 DESLIZADORES CLÍNICOS (INMEDIATAMENTE DEBAJO DEL ANILLO) -->
+    <!-- 1. LOS 6 DESLIZADORES CLÍNICOS (SIN BOTÓN CONFIRMAR EN 5) -->
     <section class="sh-card p-4 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-sm font-extrabold text-white">1. Escalas clínicas del día</h2>
-          <p class="text-[11px] text-slate-300">Desliza o toca cada barra para activarla (1 a 10)</p>
+          <p class="text-[11px] text-slate-300">Completa las 6 escalas para habilitar el guardado</p>
         </div>
-        <button type="button" id="btnConfirmAllNeutral" onclick="confirmAllRemainingSliders()" class="sh-pill text-[11px] font-bold text-sky-300 px-3 py-1.5 hover:bg-white/10 transition">
-          ✓ Confirmar en 5
-        </button>
+        <span id="slidersProgressPill" class="sh-pill text-[11px] font-extrabold text-sky-300 px-3 py-1">0 / 6</span>
       </div>
 
       <div id="slidersContainer" class="space-y-4 text-xs">
         <!-- 1. Sueño -->
-        <div class="slider-row space-y-1.5" data-key="sleep">
+        <div class="slider-row space-y-1.5" id="row-sleep" data-key="sleep">
           <div class="flex justify-between items-center gap-2">
             <span class="font-bold text-sky-300 flex items-center gap-1.5"><span>🌙</span><span>Calidad del Sueño</span></span>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="badgeSleep" onclick="confirmSliderValue('sleep')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-500/40">Pendiente · 5</button>
+              <button type="button" id="badgeSleep" onclick="confirmSliderValue('sleep')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Sin marcar</button>
               <span id="valSleep" class="hidden font-extrabold text-sm text-white">5/10</span>
               <span id="descSleep" class="hidden text-[11px] text-sky-200 font-semibold">· Regular</span>
             </div>
@@ -325,11 +331,11 @@
         </div>
 
         <!-- 2. Estado Anímico -->
-        <div class="slider-row space-y-1.5" data-key="mood">
+        <div class="slider-row space-y-1.5" id="row-mood" data-key="mood">
           <div class="flex justify-between items-center gap-2">
             <span class="font-bold text-emerald-300 flex items-center gap-1.5"><span>😊</span><span>Estado Anímico</span></span>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="badgeMood" onclick="confirmSliderValue('mood')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-500/40">Pendiente · 5</button>
+              <button type="button" id="badgeMood" onclick="confirmSliderValue('mood')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Sin marcar</button>
               <span id="valMood" class="hidden font-extrabold text-sm text-white">5/10</span>
               <span id="descMood" class="hidden text-[11px] text-emerald-200 font-semibold">· Neutro</span>
             </div>
@@ -338,11 +344,11 @@
         </div>
 
         <!-- 3. Energía e Iniciativa -->
-        <div class="slider-row space-y-1.5" data-key="energy">
+        <div class="slider-row space-y-1.5" id="row-energy" data-key="energy">
           <div class="flex justify-between items-center gap-2">
             <span class="font-bold text-lime-300 flex items-center gap-1.5"><span>⚡</span><span>Energía e Iniciativa</span></span>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="badgeEnergy" onclick="confirmSliderValue('energy')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-500/40">Pendiente · 5</button>
+              <button type="button" id="badgeEnergy" onclick="confirmSliderValue('energy')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Sin marcar</button>
               <span id="valEnergy" class="hidden font-extrabold text-sm text-white">5/10</span>
               <span id="descEnergy" class="hidden text-[11px] text-lime-200 font-semibold">· Moderada</span>
             </div>
@@ -351,11 +357,11 @@
         </div>
 
         <!-- 4. Tolerancia al Estrés -->
-        <div class="slider-row space-y-1.5" data-key="stressTol">
+        <div class="slider-row space-y-1.5" id="row-stressTol" data-key="stressTol">
           <div class="flex justify-between items-center gap-2">
             <span class="font-bold text-cyan-300 flex items-center gap-1.5"><span>🛡️</span><span>Tolerancia al Estrés</span></span>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="badgeStressTol" onclick="confirmSliderValue('stressTol')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-500/40">Pendiente · 5</button>
+              <button type="button" id="badgeStressTol" onclick="confirmSliderValue('stressTol')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Sin marcar</button>
               <span id="valStressTol" class="hidden font-extrabold text-sm text-white">5/10</span>
               <span id="descStressTol" class="hidden text-[11px] text-cyan-200 font-semibold">· Media</span>
             </div>
@@ -364,11 +370,11 @@
         </div>
 
         <!-- 5. Nivel de Ansiedad -->
-        <div class="slider-row space-y-1.5" data-key="anxiety">
+        <div class="slider-row space-y-1.5" id="row-anxiety" data-key="anxiety">
           <div class="flex justify-between items-center gap-2">
             <span class="font-bold text-amber-300 flex items-center gap-1.5"><span>🔥</span><span>Nivel de Ansiedad</span></span>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="badgeAnxiety" onclick="confirmSliderValue('anxiety')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-500/40">Pendiente · 5</button>
+              <button type="button" id="badgeAnxiety" onclick="confirmSliderValue('anxiety')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Sin marcar</button>
               <span id="valAnxiety" class="hidden font-extrabold text-sm text-white">5/10</span>
               <span id="descAnxiety" class="hidden text-[11px] text-amber-200 font-semibold">· Moderada</span>
             </div>
@@ -377,11 +383,11 @@
         </div>
 
         <!-- 6. Rumiación / Ideas Fijas -->
-        <div class="slider-row space-y-1.5" data-key="rumination">
+        <div class="slider-row space-y-1.5" id="row-rumination" data-key="rumination">
           <div class="flex justify-between items-center gap-2">
             <span class="font-bold text-rose-300 flex items-center gap-1.5"><span>🔄</span><span>Rumiación / Ideas Fijas</span></span>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="badgeRumination" onclick="confirmSliderValue('rumination')" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-500/40">Pendiente · 5</button>
+              <button type="button" id="badgeRumination" onclick="confirmSliderValue('rumination')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">Sin marcar</button>
               <span id="valRumination" class="hidden font-extrabold text-sm text-white">5/10</span>
               <span id="descRumination" class="hidden text-[11px] text-rose-200 font-semibold">· Moderada</span>
             </div>
@@ -391,7 +397,7 @@
       </div>
     </section>
 
-    <!-- 2. GRILLA 2×3 DE FACTORES DEL DÍA (DEBAJO DE LOS DESLIZADORES) -->
+    <!-- 2. GRILLA 2×3 DE FACTORES DEL DÍA -->
     <section class="sh-card p-4 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-extrabold text-white">2. Estado de los factores del día</h2>
@@ -400,20 +406,20 @@
       <div id="liveFactorsGrid" class="grid grid-cols-2 gap-2.5"></div>
     </section>
 
-    <!-- 3. HÁBITOS DEL DÍA (TARJETA CON IDENTIDAD VERDE/TURQUESA) -->
-    <section class="sh-card p-4 space-y-3 border-emerald-400/25" style="background: linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(21, 30, 48, 0.96) 55%);">
+    <!-- 3. HÁBITOS DEL DÍA -->
+    <section class="sh-card p-4 space-y-3 border-emerald-400/25" style="background: linear-gradient(155deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 22, 37, 0.96) 55%);">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-sm font-extrabold text-white">3. Hábitos del día (<span id="todayHabitsDayName" class="text-emerald-300">Hoy</span>)</h2>
-          <p class="text-[11px] text-slate-200">Aportan hasta un 15% a tu puntuación diaria</p>
+          <p class="text-[11px] text-slate-200">Aportan hasta 15 puntos a tu puntuación diaria</p>
         </div>
         <span id="todayHabitsPctBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">0%</span>
       </div>
       <div id="todayHabitsInlineList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
     </section>
 
-    <!-- 4. ESQUEMA FARMACOLÓGICO ACTIVO (IDENTIDAD AZUL/ÍNDIGO) -->
-    <section class="sh-card p-4 space-y-3 border-blue-400/25" style="background: linear-gradient(155deg, rgba(59, 130, 246, 0.16) 0%, rgba(21, 30, 48, 0.96) 55%);">
+    <!-- 4. ESQUEMA FARMACOLÓGICO ACTIVO -->
+    <section class="sh-card p-4 space-y-3 border-blue-400/25" style="background: linear-gradient(155deg, rgba(59, 130, 246, 0.18) 0%, rgba(16, 22, 37, 0.96) 55%);">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-2xl bg-blue-500/25 border border-blue-400/40 text-blue-200 flex items-center justify-center text-lg shrink-0">💊</div>
@@ -422,7 +428,7 @@
             <select id="activeRegimenSelect" onchange="changeActiveRegimen()" class="mt-0.5 w-full bg-transparent text-white text-sm font-extrabold focus:outline-none cursor-pointer"></select>
           </div>
         </div>
-        <button type="button" onclick="toggleAddRegimenBox()" class="bg-blue-600/80 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shrink-0 transition">
+        <button type="button" onclick="toggleAddRegimenBox()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shrink-0 transition">
           + Esquema
         </button>
       </div>
@@ -477,8 +483,8 @@
       </div>
     </section>
 
-    <!-- 6. EVENTO RELEVANTE DEL DÍA (IDENTIDAD VIOLETA/ÍNDIGO) -->
-    <section class="sh-card p-4 space-y-3 border-indigo-400/25" style="background: linear-gradient(155deg, rgba(139, 92, 246, 0.16) 0%, rgba(21, 30, 48, 0.96) 55%);">
+    <!-- 6. EVENTO RELEVANTE DEL DÍA -->
+    <section class="sh-card p-4 space-y-3 border-indigo-400/25" style="background: linear-gradient(155deg, rgba(139, 92, 246, 0.18) 0%, rgba(16, 22, 37, 0.96) 55%);">
       <h2 class="text-sm font-extrabold text-white">5. 📌 Evento relevante del día</h2>
       <textarea id="dailyEventText" rows="3" oninput="onEventFieldChange()" placeholder="¿Qué pasó hoy que haya influido en tu estado de ánimo, sueño o rumiación?" class="sh-input w-full p-3 text-xs sm:text-sm leading-relaxed"></textarea>
       <div>
@@ -534,7 +540,7 @@
       </button>
     </div>
 
-    <!-- 8. ÚLTIMOS 7 REGISTROS (CÁPSULAS EN SVG INMUNES A SITIOS OSCUROS) -->
+    <!-- 8. ÚLTIMOS 7 REGISTROS (CÁPSULAS EN SVG) -->
     <section class="sh-card p-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
@@ -554,7 +560,7 @@
        PESTAÑA 2: HÁBITOS SEMANALES
        ========================================== -->
   <section id="view-habits" class="hidden space-y-4">
-    <div class="sh-card p-4 space-y-4 border-emerald-400/25" style="background: linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(21, 30, 48, 0.96) 55%);">
+    <div class="sh-card p-4 space-y-4 border-emerald-400/25" style="background: linear-gradient(155deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 22, 37, 0.96) 55%);">
       <div class="flex justify-between items-center">
         <div>
           <h2 class="text-base font-extrabold text-white">Actividad semanal de hábitos</h2>
@@ -583,7 +589,6 @@
        ========================================== -->
   <section id="view-contrast" class="hidden space-y-4">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- Arco Promedio del Esquema Activo -->
       <div class="sh-card p-4 flex items-center justify-between gap-3">
         <div class="space-y-1">
           <span class="text-[10px] uppercase tracking-wider text-sky-300 font-bold block">Promedio esquema activo</span>
@@ -596,13 +601,12 @@
         </div>
         <div class="relative w-24 h-22 flex items-center justify-center shrink-0">
           <svg viewBox="0 0 120 100" class="w-24 h-22 overflow-visible">
-            <path d="M 21 82 A 46 46 0 1 1 99 82" fill="none" stroke="#2c3a57" stroke-width="11" stroke-linecap="round" />
+            <path d="M 21 82 A 46 46 0 1 1 99 82" fill="none" stroke="#23304a" stroke-width="11" stroke-linecap="round" />
             <path id="contrastArcFill" d="M 21 82 A 46 46 0 1 1 99 82" fill="none" stroke="#3b82f6" stroke-width="11" stroke-linecap="round" stroke-dasharray="198" stroke-dashoffset="198" />
           </svg>
         </div>
       </div>
 
-      <!-- Barra Segmentada Estilo Carga Vascular -->
       <div class="sh-card p-4 space-y-3">
         <div class="flex justify-between items-start">
           <div>
@@ -633,7 +637,6 @@
       </div>
     </div>
 
-    <!-- Correlaciones Automáticas -->
     <div class="sh-card p-4 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-extrabold text-white">💡 Hallazgos y correlaciones de tus datos</h2>
@@ -642,7 +645,6 @@
       <div id="correlationsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
     </div>
 
-    <!-- Evolución Diaria Interactiva -->
     <div class="sh-card p-4 space-y-3.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -661,7 +663,6 @@
       <div class="relative h-64 w-full"><canvas id="timelineChart"></canvas></div>
     </div>
 
-    <!-- Contraste por Esquema -->
     <div class="sh-card p-4 space-y-4">
       <div>
         <h2 class="text-sm font-extrabold text-white">Contraste por esquema farmacológico</h2>
@@ -689,7 +690,6 @@
       </div>
     </div>
 
-    <!-- Generador de Resumen para Consulta (1 clic) -->
     <div class="sh-card p-4 space-y-4 border-sky-400/30">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -697,7 +697,7 @@
           <p class="text-[11px] text-slate-300">Listo para copiar o guardar en PDF</p>
         </div>
         <div class="flex gap-2">
-          <button type="button" onclick="copyClinicalReportText()" class="sh-pill px-3.5 py-2 text-xs font-bold text-sky-300 hover:bg-white/10">
+          <button type="button" onclick="copyClinicalReportText()" class="sh-pill px-3.5 py-2 text-xs font-bold text-sky-300 hover:bg-white/15">
             📋 Copiar texto
           </button>
           <button type="button" onclick="printClinicalReport()" class="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-full text-xs font-bold">
@@ -759,7 +759,7 @@
           <h2 class="text-sm font-extrabold text-white">Bitácora diaria</h2>
           <p class="text-[11px] text-slate-300">Toca ✏️ para editar cualquier dato del día</p>
         </div>
-        <button type="button" onclick="resetHistoryFilters()" class="sh-pill text-xs font-bold text-sky-300 px-3.5 py-1.5 hover:bg-white/10">
+        <button type="button" onclick="resetHistoryFilters()" class="sh-pill text-xs font-bold text-sky-300 px-3.5 py-1.5 hover:bg-white/15">
           🔄 Limpiar
         </button>
       </div>
@@ -814,10 +814,10 @@
           <button type="button" onclick="saveCloudConfig()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-full text-xs">
             🔗 Guardar y Conectar
           </button>
-          <button type="button" onclick="syncToCloud(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-full text-xs">
+          <button type="button" onclick="confirmSyncToCloud()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-full text-xs">
             ⬆ Subir a la Nube
           </button>
-          <button type="button" onclick="syncFromCloud(true)" class="sh-pill text-white font-bold px-4 py-2.5 text-xs hover:bg-white/15">
+          <button type="button" onclick="confirmSyncFromCloud()" class="sh-pill text-white font-bold px-4 py-2.5 text-xs hover:bg-white/15">
             ⬇ Descargar de la Nube
           </button>
         </div>
@@ -846,9 +846,9 @@
     </div>
   </section>
 
-  <!-- MODAL 1: CALENDARIO DESPLEGABLE (ESTILO SAMSUNG HEALTH) -->
+  <!-- MODAL 1: CALENDARIO DESPLEGABLE -->
   <div id="calendarModal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4" onclick="if(event.target === this) closeCalendarModal()">
-    <div class="bg-[#162036] border border-slate-600/60 rounded-[28px] max-w-sm w-full p-5 shadow-2xl space-y-4">
+    <div class="bg-[#121a2d] border border-slate-600/60 rounded-[28px] max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <button type="button" onclick="shiftPickerMonth(-1)" class="sh-pill w-9 h-9 text-white flex items-center justify-center text-lg font-bold">‹</button>
         <h3 id="pickerMonthTitle" class="text-sm font-extrabold text-white capitalize">Mes Año</h3>
@@ -867,8 +867,8 @@
 
   <!-- MODAL 2: EDICIÓN COMPLETA EN BITÁCORA -->
   <div id="editLogModal" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4" onclick="if(event.target === this) closeEditLogModal()">
-    <div class="bg-[#151e30] border border-slate-600/60 rounded-[26px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between sticky top-0 bg-[#151e30] pb-2 border-b border-white/10 z-10">
+    <div class="bg-[#111829] border border-slate-600/60 rounded-[26px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between sticky top-0 bg-[#111829] pb-2 border-b border-white/10 z-10">
         <div>
           <h3 class="text-sm font-extrabold text-white">✏️ Editar registro completo</h3>
           <span id="editModalScorePreview" class="text-xs font-extrabold text-sky-300">Puntuación: --</span>
@@ -908,7 +908,6 @@
           </div>
         </div>
 
-        <!-- 6 Sliders en el Modal (en el mismo orden nuevo) -->
         <div class="sh-subcard p-3 space-y-3">
           <span class="text-[10px] uppercase text-sky-300 font-bold block">Escalas clínicas (1 a 10)</span>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -981,7 +980,7 @@
 
   <!-- MODAL 3: CONFIRMACIÓN UNIVERSAL -->
   <div id="confirmModal" class="hidden fixed inset-0 z-[110] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeConfirmModal()">
-    <div class="bg-[#162036] border border-slate-600/70 rounded-[26px] max-w-sm w-full p-5 shadow-2xl space-y-4">
+    <div class="bg-[#121a2d] border border-slate-600/70 rounded-[26px] max-w-sm w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-start gap-3">
         <div id="confirmModalIcon" class="bg-rose-500/20 text-rose-300 p-2.5 rounded-2xl text-lg leading-none">⚠️</div>
         <div class="space-y-1 flex-1">
@@ -1004,7 +1003,7 @@
   </div>
 
   <!-- TOAST FLOTANTE -->
-  <div id="toastBox" class="toast-hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-slate-900/95 border border-sky-400/40 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap max-w-[92vw] truncate">
+  <div id="toastBox" class="toast-hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-slate-900/95 border border-sky-400/45 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 whitespace-nowrap max-w-[92vw] truncate">
     <span id="toastIcon">✅</span>
     <span id="toastMessage">Guardado</span>
   </div>
@@ -1017,12 +1016,12 @@
     const DAY_INITIALS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
     const SLIDER_CONFIG = [
-      { key: 'sleep', id: 'sliderSleep', valId: 'valSleep', descId: 'descSleep', badgeId: 'badgeSleep', label: 'Calidad del sueño', short: 'Sueño', color: '#38bdf8', up: true, words: ['Insomnio', 'Muy malo', 'Malo', 'Cortado', 'Regular', 'Aceptable', 'Reparador', 'Muy bueno', 'Profundo', 'Óptimo'] },
-      { key: 'mood', id: 'sliderMood', valId: 'valMood', descId: 'descMood', badgeId: 'badgeMood', label: 'Estado anímico', short: 'Ánimo', color: '#22c55e', up: true, words: ['Muy bajo', 'Bajo', 'Decaído', 'Algo bajo', 'Neutro', 'Estable', 'Bueno', 'Muy bueno', 'Excelente', 'Pleno'] },
-      { key: 'energy', id: 'sliderEnergy', valId: 'valEnergy', descId: 'descEnergy', badgeId: 'badgeEnergy', label: 'Energía e iniciativa', short: 'Energía', color: '#a3e635', up: true, words: ['Agotado', 'Muy baja', 'Sin pilas', 'Lento', 'Moderada', 'Funcional', 'Activo', 'Con empuje', 'Muy alta', 'Plena'] },
-      { key: 'stressTol', id: 'sliderStressTol', valId: 'valStressTol', descId: 'descStressTol', badgeId: 'badgeStressTol', label: 'Tolerancia al estrés', short: 'Toler.', color: '#06b6d4', up: true, words: ['Desbordado', 'Muy frágil', 'Sensible', 'Reactivo', 'Media', 'Manejable', 'Buena calma', 'Muy estable', 'Sólida', 'Inmutable'] },
-      { key: 'anxiety', id: 'sliderAnxiety', valId: 'valAnxiety', descId: 'descAnxiety', badgeId: 'badgeAnxiety', label: 'Nivel de ansiedad', short: 'Ansied.', color: '#f59e0b', up: false, words: ['Nula', 'Mínima', 'Muy leve', 'Leve', 'Moderada', 'Notable', 'Alta', 'Muy alta', 'Intensa', 'Extrema'] },
-      { key: 'rumination', id: 'sliderRumination', valId: 'valRumination', descId: 'descRumination', badgeId: 'badgeRumination', label: 'Rumiación / ideas fijas', short: 'Rumiación', color: '#f43f5e', up: false, words: ['Nula', 'Mínima', 'Muy leve', 'Leve', 'Moderada', 'Insistente', 'Alta', 'Muy alta', 'Fija', 'Invasiva'] }
+      { key: 'sleep', id: 'sliderSleep', rowId: 'row-sleep', valId: 'valSleep', descId: 'descSleep', badgeId: 'badgeSleep', label: 'Calidad del sueño', color: '#38bdf8', up: true, words: ['Insomnio', 'Muy malo', 'Malo', 'Cortado', 'Regular', 'Aceptable', 'Reparador', 'Muy bueno', 'Profundo', 'Óptimo'] },
+      { key: 'mood', id: 'sliderMood', rowId: 'row-mood', valId: 'valMood', descId: 'descMood', badgeId: 'badgeMood', label: 'Estado anímico', color: '#22c55e', up: true, words: ['Muy bajo', 'Bajo', 'Decaído', 'Algo bajo', 'Neutro', 'Estable', 'Bueno', 'Muy bueno', 'Excelente', 'Pleno'] },
+      { key: 'energy', id: 'sliderEnergy', rowId: 'row-energy', valId: 'valEnergy', descId: 'descEnergy', badgeId: 'badgeEnergy', label: 'Energía e iniciativa', color: '#a3e635', up: true, words: ['Agotado', 'Muy baja', 'Sin pilas', 'Lento', 'Moderada', 'Funcional', 'Activo', 'Con empuje', 'Muy alta', 'Plena'] },
+      { key: 'stressTol', id: 'sliderStressTol', rowId: 'row-stressTol', valId: 'valStressTol', descId: 'descStressTol', badgeId: 'badgeStressTol', label: 'Tolerancia al estrés', color: '#06b6d4', up: true, words: ['Desbordado', 'Muy frágil', 'Sensible', 'Reactivo', 'Media', 'Manejable', 'Buena calma', 'Muy estable', 'Sólida', 'Inmutable'] },
+      { key: 'anxiety', id: 'sliderAnxiety', rowId: 'row-anxiety', valId: 'valAnxiety', descId: 'descAnxiety', badgeId: 'badgeAnxiety', label: 'Nivel de ansiedad', color: '#f59e0b', up: false, words: ['Nula', 'Mínima', 'Muy leve', 'Leve', 'Moderada', 'Notable', 'Alta', 'Muy alta', 'Intensa', 'Extrema'] },
+      { key: 'rumination', id: 'sliderRumination', rowId: 'row-rumination', valId: 'valRumination', descId: 'descRumination', badgeId: 'badgeRumination', label: 'Rumiación / ideas fijas', color: '#f43f5e', up: false, words: ['Nula', 'Mínima', 'Muy leve', 'Leve', 'Moderada', 'Insistente', 'Alta', 'Muy alta', 'Fija', 'Invasiva'] }
     ];
 
     const defaultHabits = [
@@ -1038,7 +1037,7 @@
     const defaultSideEffects = ['Sin efectos adversos', 'Somnolencia diurna', 'Cefalea', 'Sequedad bucal', 'Contracturas', 'Fatiga física'];
     const defaultTriggers = ['Problemas laborales', 'Problemas cotidianos', 'Sueño fragmentado', 'Ejercicio físico', 'Tiempo libre de calidad'];
 
-    // --- ESTADO PERSISTENTE (CLAVES IDÉNTICAS) ---
+    // --- ESTADO PERSISTENTE ---
     let habits = JSON.parse(localStorage.getItem('hc_habits_v5')) || defaultHabits;
     let regimens = JSON.parse(localStorage.getItem('hc_regimens_v5')) || defaultRegimens;
     let activeRegimen = localStorage.getItem('hc_activeRegimen_v5') || regimens[regimens.length - 1];
@@ -1095,7 +1094,7 @@
       document.getElementById('toastMessage').textContent = msg;
       box.classList.remove('toast-hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('toast-hidden'), 2600);
+      toastTimer = setTimeout(() => box.classList.add('toast-hidden'), 2800);
     }
 
     function escapeHtml(str) {
@@ -1104,7 +1103,7 @@
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // --- MODAL CONFIRMACIÓN UNIVERSAL ---
+    // --- MODAL DE CONFIRMACIÓN UNIVERSAL ---
     let pendingConfirmAction = null;
     let pendingAltAction = null;
 
@@ -1201,7 +1200,7 @@
       return { label: 'Crítico', cls: 'bg-rose-500/30 text-rose-200 border border-rose-400/40' };
     }
 
-    // --- FECHAS Y HISTORIAL ORDENADO ---
+    // --- FECHAS E HISTORIAL ORDENADO ---
     function toLocalISODate(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
@@ -1263,7 +1262,7 @@
       return prev;
     }
 
-    // --- CÁLCULO DE PUNTUACIÓN ---
+    // --- CÁLCULO DE PUNTUACIÓN (FINAL Y ACUMULATIVO PROPORCIONAL) ---
     function getEffectiveRumination(entry) {
       if (typeof entry.rumination === 'number') return entry.rumination;
       if (typeof entry.obsessions === 'number') return entry.obsessions;
@@ -1301,6 +1300,29 @@
       return Math.max(0, Math.min(100, Math.round(rawScore)));
     }
 
+    // Modo acumulativo (proporcional): cada una de las 6 escalas aporta su 1/6 del anillo
+    function calculateCumulativeScore(draft) {
+      let sumNorm = 0;
+      if (typeof draft.sleep === 'number') sumNorm += (draft.sleep - 1) / 9;
+      if (typeof draft.mood === 'number') sumNorm += (draft.mood - 1) / 9;
+      if (typeof draft.energy === 'number') sumNorm += (draft.energy - 1) / 9;
+      if (typeof draft.stressTolerance === 'number') sumNorm += (draft.stressTolerance - 1) / 9;
+      if (typeof draft.anxiety === 'number') sumNorm += (10 - draft.anxiety) / 9;
+      if (typeof draft.rumination === 'number') sumNorm += (10 - draft.rumination) / 9;
+
+      const hasHabits = typeof draft.habitRate === 'number' && habits.length > 0;
+      let rawScore = hasHabits
+        ? ((sumNorm / 6) * 85) + ((draft.habitRate / 100) * 15)
+        : ((sumNorm / 6) * 100);
+
+      if (draft.eventImpact) {
+        if (draft.eventImpact.includes('Arruinó')) rawScore -= 5;
+        else if (draft.eventImpact.includes('estrés') || draft.eventImpact.includes('ansiedad')) rawScore -= 2;
+        else if (draft.eventImpact.includes('Mejoró')) rawScore += 4;
+      }
+      return Math.max(0, Math.min(100, Math.round(rawScore)));
+    }
+
     function renderDeltaHtml(diff, compact = false) {
       if (diff === null || diff === undefined) {
         return compact ? '' : '<span class="text-[11px] text-slate-400">Sin registro previo para comparar</span>';
@@ -1314,15 +1336,15 @@
       return `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-orange-300"><span class="w-4 h-4 rounded-full bg-orange-500/25 border border-orange-400/50 text-orange-400 inline-flex items-center justify-center text-[9px]">▼</span>${Math.abs(diff)}${compact ? '' : ' pts menor que el día previo'}</span>`;
     }
 
-    // --- ACTUALIZACIÓN VISUAL DE PISTAS DE SLIDERS ---
+    // --- PISTAS VISUALES DE SLIDERS ---
     function paintSliderTrack(inputEl, colorHex, isActive) {
       const val = parseInt(inputEl.value, 10);
       const pct = ((val - 1) / 9) * 100;
       if (isActive) {
-        inputEl.style.background = `linear-gradient(to right, ${colorHex} 0%, ${colorHex} ${pct}%, #2b3854 ${pct}%, #2b3854 100%)`;
+        inputEl.style.background = `linear-gradient(to right, ${colorHex} 0%, ${colorHex} ${pct}%, #23304a ${pct}%, #23304a 100%)`;
         inputEl.style.color = colorHex;
       } else {
-        inputEl.style.background = `linear-gradient(to right, #475569 0%, #475569 ${pct}%, #26324b ${pct}%, #26324b 100%)`;
+        inputEl.style.background = `linear-gradient(to right, #3b4b6b 0%, #3b4b6b ${pct}%, #1d2840 ${pct}%, #1d2840 100%)`;
         inputEl.style.color = '#64748b';
       }
     }
@@ -1349,12 +1371,17 @@
           badge.classList.remove('hidden');
           valEl.classList.add('hidden');
           descEl.classList.add('hidden');
-          badge.textContent = loadedLogId ? 'No registrado · 5' : 'Pendiente · 5';
+          badge.textContent = loadedLogId ? 'No registrado' : 'Sin marcar';
         }
       });
 
-      const confirmAllBtn = document.getElementById('btnConfirmAllNeutral');
-      confirmAllBtn.classList.toggle('hidden', touchedSliders.size === SLIDER_CONFIG.length);
+      const pill = document.getElementById('slidersProgressPill');
+      if (pill) {
+        pill.textContent = `${touchedSliders.size} / 6`;
+        pill.className = touchedSliders.size === 6
+          ? 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-[#6ee772] border border-emerald-400/50'
+          : 'sh-pill text-[11px] font-extrabold text-sky-300 px-3 py-1';
+      }
     }
 
     function markSliderTouched(key) {
@@ -1374,15 +1401,6 @@
       updateLiveScorePreview();
     }
 
-    function confirmAllRemainingSliders() {
-      vibrateTap(10);
-      SLIDER_CONFIG.forEach(c => touchedSliders.add(c.key));
-      if (loadedLogId) isDirtyOnLoadedLog = true;
-      updateAllSliderVisuals();
-      updateLiveScorePreview();
-      showToast('Escalas pendientes confirmadas en 5', '✓');
-    }
-
     function onSliderInput(key) {
       vibrateTap(5);
       touchedSliders.add(key);
@@ -1400,7 +1418,17 @@
       updateLiveScorePreview();
     }
 
-    // --- CARGA REAL DE DÍAS PASADOS VS DÍA NUEVO EN HOY ---
+    function focusFirstMissingSlider() {
+      const missing = SLIDER_CONFIG.find(c => !touchedSliders.has(c.key));
+      if (!missing) return;
+      const row = document.getElementById(missing.rowId);
+      if (!row) return;
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('slider-missing-highlight');
+      setTimeout(() => row.classList.remove('slider-missing-highlight'), 2000);
+    }
+
+    // --- CARGA DE DÍA NUEVO VS DÍA GUARDADO ---
     function loadFormForDate(iso) {
       const existing = getLatestLogForIso(iso);
       const saveBtn = document.getElementById('mainSaveBtn');
@@ -1411,7 +1439,6 @@
         isDirtyOnLoadedLog = false;
         touchedSliders.clear();
 
-        // Cargar sliders reales (si el registro es viejo y no tenía Energía o Tolerancia, quedan sin tocar)
         document.getElementById('sliderSleep').value = existing.sleep || 5;
         touchedSliders.add('sleep');
 
@@ -1438,7 +1465,6 @@
         document.getElementById('sliderRumination').value = getEffectiveRumination(existing);
         touchedSliders.add('rumination');
 
-        // Esquema, hora y adherencia del día guardado
         const regSel = document.getElementById('activeRegimenSelect');
         if (existing.regimen && ![...regSel.options].some(o => o.value === existing.regimen)) {
           const opt = document.createElement('option');
@@ -1449,7 +1475,6 @@
         document.getElementById('doseTimeInput').value = (existing.doseTime && existing.doseTime !== '-') ? existing.doseTime : lastDoseTime;
         document.getElementById('doseAdherenceSelect').value = existing.adherence || 'En horario';
 
-        // Etiquetas, evento y nota del día guardado
         selectedEmotions = new Set(existing.emotions || []);
         selectedSideEffects = new Set(existing.sideEffects || []);
         selectedTriggers = new Set(existing.triggers || []);
@@ -1521,7 +1546,7 @@
       syncDateAndDayUI(d);
     }
 
-    // --- RENDER HERO ARC, FLOATING BAR, INSIGHT Y GRILLA 2×3 ---
+    // --- ANILLO PRINCIPAL, CÁPSULA FLOTANTE Y GRILLA 2×3 ---
     function setHeroArcVisual(score, colorHex, showDot) {
       const arc = document.getElementById('heroArcFill');
       const dot = document.getElementById('heroArcDot');
@@ -1546,7 +1571,6 @@
       miniArc.style.stroke = colorHex;
       miniArc.style.strokeDashoffset = miniLen * (1 - score / 100);
 
-      // Posición exacta de la bolita en el arco (centro 70,68, r=52, 150° a 390°)
       const deg = 150 + (score / 100) * 240;
       const rad = deg * Math.PI / 180;
       const x = (70 + 52 * Math.cos(rad)).toFixed(2);
@@ -1560,7 +1584,7 @@
       glow.setAttribute('cx', x);
       glow.setAttribute('cy', y);
       glow.setAttribute('fill', colorHex);
-      glow.setAttribute('opacity', showDot ? '0.42' : '0');
+      glow.setAttribute('opacity', showDot ? '0.45' : '0');
     }
 
     function generateLiveInsight(vals, score, prevLog, isSavedView) {
@@ -1614,10 +1638,10 @@
       const existing = loadedLogId ? clinicalLogs.find(l => l.id === loadedLogId) : null;
       const prevLog = getPreviousLogBefore(iso, loadedLogId);
 
-      // CASO 1: Día nuevo sin ninguna escala evaluada aún -> NEUTRO
+      // CASO 1: Día nuevo sin escalas marcadas -> NEUTRO
       if (!existing && touchedSliders.size === 0) {
         document.documentElement.style.setProperty('--ambient-rgb', '59, 130, 246');
-        document.getElementById('heroGlowOverlay').style.background = 'radial-gradient(circle at 25% 20%, rgba(59, 130, 246, 0.25), transparent 65%)';
+        document.getElementById('heroGlowOverlay').style.background = 'radial-gradient(circle at 22% 20%, rgba(59, 130, 246, 0.25), transparent 65%)';
         setHeroArcVisual(null, '#64748b', false);
 
         document.getElementById('liveScoreNumber').textContent = '—';
@@ -1625,28 +1649,75 @@
         document.getElementById('liveScoreLabel').className = 'text-xs font-extrabold text-slate-300 mt-1.5';
 
         const badge = document.getElementById('heroStatusBadge');
-        badge.textContent = '0/6 evaluadas';
-        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-700/80 text-slate-200 border border-slate-500/40';
+        badge.textContent = '0 de 6';
+        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-600';
 
         document.getElementById('liveDeltaBadge').innerHTML = prevLog
           ? `<span class="text-[11px] text-slate-300">Último registro (${prevLog.date}): <strong class="text-white">${calculateDayScore(prevLog)} pts</strong></span>`
           : '<span class="text-[11px] text-slate-400">Listo para tu primer registro</span>';
 
         document.getElementById('liveInsightTitle').textContent = 'Día listo para registrar';
-        document.getElementById('liveInsightText').textContent = 'Desliza o toca las escalas de abajo para ver tu puntuación en vivo.';
+        document.getElementById('liveInsightText').textContent = 'Desliza o toca las 6 escalas de abajo para ir llenando tu puntuación.';
 
-        // Mini barra flotante
         document.getElementById('miniScoreNumber').textContent = '—';
         document.getElementById('miniScoreLabel').textContent = 'Sin evaluar';
         document.getElementById('miniScoreLabel').className = 'text-xs font-extrabold text-slate-300';
         document.getElementById('miniDeltaBadge').innerHTML = '';
-        document.getElementById('miniProgressText').textContent = '0/6 escalas · Toca para subir';
+        document.getElementById('miniProgressText').textContent = '0 de 6 escalas · Toca para subir';
 
         renderLiveFactorsGrid();
         return;
       }
 
-      // CASO 2: Día ya guardado (sin cambios aún) o Día en evaluación en vivo
+      // CASO 2: Día nuevo en carga parcial (1..5 escalas) -> ACUMULATIVO CON COLOR REAL, SIN VEREDICTO NI FLECHA AÚN
+      if (!existing && touchedSliders.size < SLIDER_CONFIG.length) {
+        const eventText = document.getElementById('dailyEventText').value.trim();
+        const eventImpact = document.getElementById('dailyEventImpact').value;
+        const draft = {
+          habitRate,
+          eventImpact: eventText ? eventImpact : 'Sin evento puntual hoy'
+        };
+        if (touchedSliders.has('sleep')) draft.sleep = parseInt(document.getElementById('sliderSleep').value, 10);
+        if (touchedSliders.has('mood')) draft.mood = parseInt(document.getElementById('sliderMood').value, 10);
+        if (touchedSliders.has('energy')) draft.energy = parseInt(document.getElementById('sliderEnergy').value, 10);
+        if (touchedSliders.has('stressTol')) draft.stressTolerance = parseInt(document.getElementById('sliderStressTol').value, 10);
+        if (touchedSliders.has('anxiety')) draft.anxiety = parseInt(document.getElementById('sliderAnxiety').value, 10);
+        if (touchedSliders.has('rumination')) draft.rumination = parseInt(document.getElementById('sliderRumination').value, 10);
+
+        const partialScore = calculateCumulativeScore(draft);
+        const style = getScoreStyle(partialScore);
+        const remaining = SLIDER_CONFIG.length - touchedSliders.size;
+
+        document.documentElement.style.setProperty('--ambient-rgb', style.rgb);
+        document.getElementById('heroGlowOverlay').style.background = `radial-gradient(circle at 22% 20%, rgba(${style.rgb}, 0.45), transparent 65%)`;
+        setHeroArcVisual(partialScore, style.hex, true);
+
+        document.getElementById('liveScoreNumber').textContent = partialScore;
+        const lbl = document.getElementById('liveScoreLabel');
+        lbl.textContent = `${touchedSliders.size} de 6`;
+        lbl.className = `text-xs font-extrabold mt-1.5 ${style.textClass}`;
+
+        const badge = document.getElementById('heroStatusBadge');
+        badge.textContent = `Completando ${touchedSliders.size}/6`;
+        badge.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${style.pillClass}`;
+
+        document.getElementById('liveDeltaBadge').innerHTML = `<span class="text-[11px] text-slate-300">Falta${remaining === 1 ? '' : 'n'} <strong class="text-white">${remaining}</strong> escala${remaining === 1 ? '' : 's'} para el veredicto final</span>`;
+        document.getElementById('liveInsightTitle').textContent = 'Puntaje acumulativo en progreso';
+        document.getElementById('liveInsightText').textContent = 'Al completar las 6 escalas verás tu estado final y la comparativa con el día previo.';
+
+        // Mini barra flotante
+        document.getElementById('miniScoreNumber').textContent = partialScore;
+        const mLbl = document.getElementById('miniScoreLabel');
+        mLbl.textContent = `${touchedSliders.size} de 6`;
+        mLbl.className = `text-xs font-extrabold ${style.textClass}`;
+        document.getElementById('miniDeltaBadge').innerHTML = '';
+        document.getElementById('miniProgressText').textContent = `Falta${remaining === 1 ? '' : 'n'} ${remaining} escala${remaining === 1 ? '' : 's'} · Hábitos ${habitRate}%`;
+
+        renderLiveFactorsGrid();
+        return;
+      }
+
+      // CASO 3: Día completo (6/6) o Día ya guardado (cargado desde historial)
       let score;
       let evalValues = {};
       if (existing && !isDirtyOnLoadedLog) {
@@ -1681,7 +1752,7 @@
       const diff = prevLog ? (score - calculateDayScore(prevLog)) : null;
 
       document.documentElement.style.setProperty('--ambient-rgb', style.rgb);
-      document.getElementById('heroGlowOverlay').style.background = `radial-gradient(circle at 22% 20%, rgba(${style.rgb}, 0.52), transparent 65%)`;
+      document.getElementById('heroGlowOverlay').style.background = `radial-gradient(circle at 22% 20%, rgba(${style.rgb}, 0.56), transparent 65%)`;
       setHeroArcVisual(score, style.hex, true);
 
       document.getElementById('liveScoreNumber').textContent = score;
@@ -1692,12 +1763,12 @@
       const badge = document.getElementById('heroStatusBadge');
       if (existing && !isDirtyOnLoadedLog) {
         badge.textContent = '✓ Registro guardado';
-        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50';
+        badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-[#6ee772] border border-emerald-400/50';
       } else if (existing && isDirtyOnLoadedLog) {
         badge.textContent = '✎ Cambios sin guardar';
         badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/50';
       } else {
-        badge.textContent = `${touchedSliders.size}/6 evaluadas`;
+        badge.textContent = '✓ 6 de 6 completas';
         badge.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${style.pillClass}`;
       }
 
@@ -1715,7 +1786,7 @@
       document.getElementById('miniDeltaBadge').innerHTML = renderDeltaHtml(diff, true);
       document.getElementById('miniProgressText').textContent = existing && !isDirtyOnLoadedLog
         ? `Guardado (${existing.date}) · Toca para subir`
-        : `${touchedSliders.size}/6 escalas · Hábitos ${habitRate}%`;
+        : `6/6 completas · Hábitos ${habitRate}%`;
 
       renderLiveFactorsGrid();
     }
@@ -1732,14 +1803,14 @@
                 <span class="text-xs font-bold text-slate-400">—</span>
               </div>
               <div>
-                <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-slate-700/80 text-slate-300">Pendiente</span>
+                <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">${loadedLogId ? 'No registrado' : 'Sin marcar'}</span>
               </div>
             </button>
           `;
         }
         const pill = getFactorPill(val, cfg.up);
         return `
-          <div class="sh-subcard p-3 flex flex-col justify-between gap-2" style="border-color: ${cfg.color}40;">
+          <div class="sh-subcard p-3 flex flex-col justify-between gap-2" style="border-color: ${cfg.color}48;">
             <div class="flex justify-between items-start gap-1">
               <span class="text-[11px] font-bold text-white leading-tight">${cfg.label}</span>
               <span class="text-sm font-black" style="color:${cfg.color}">${val}</span>
@@ -1752,12 +1823,11 @@
       }).join('');
     }
 
-    // --- OBSERVER PARA BARRA FLOTANTE AL SCROLLEAR ---
+    // --- OBSERVER BARRA FLOTANTE ---
     let heroVisible = true;
     function updateFloatingBarVisibility() {
       const bar = document.getElementById('floatingScoreBar');
-      const shouldShow = (currentTab === 'today') && !heroVisible;
-      bar.classList.toggle('bar-hidden', !shouldShow);
+      bar.classList.toggle('bar-hidden', !(currentTab === 'today' && !heroVisible));
     }
 
     function scrollToHeroScore() {
@@ -1765,13 +1835,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const heroObserver = new IntersectionObserver(entries => {
+    new IntersectionObserver(entries => {
       heroVisible = entries[0].isIntersecting;
       updateFloatingBarVisibility();
-    }, { threshold: 0.15 });
-    heroObserver.observe(document.getElementById('heroScoreCard'));
+    }, { threshold: 0.15 }).observe(document.getElementById('heroScoreCard'));
 
-    // --- ÚLTIMOS 7 REGISTROS EN SVG (A PRUEBA DE SITIOS OSCUROS) ---
+    // --- ÚLTIMOS 7 REGISTROS EN SVG ---
     function renderSevenDayCapsules() {
       const wrap = document.getElementById('sevenDaySvgWrap');
       const sorted = getSortedLogs().slice(-7);
@@ -1798,13 +1867,12 @@
         const iso = inferISODateFromLog(l);
         const dayNum = parseInt(iso.split('-')[2], 10);
         const cx = idx * slotW + slotW / 2;
-        // Cápsula de y=6 a y=64 (alto 58). Centro del punto va de y=55 (score 0) a y=15 (score 100)
         const dotY = (55 - (sc / 100) * 40).toFixed(1);
         return `
           <g style="cursor:pointer" onclick="jumpToDayInHistory('${iso}')">
             <title>${l.date}: ${sc} pts</title>
-            <rect x="${cx - 8}" y="6" width="16" height="58" rx="8" fill="#2c3b59" stroke="#475d87" stroke-width="1.2" />
-            <circle cx="${cx}" cy="${dotY}" r="8.5" fill="${st.hex}" opacity="0.28" />
+            <rect x="${cx - 8}" y="6" width="16" height="58" rx="8" fill="#23314d" stroke="#3c5077" stroke-width="1.2" />
+            <circle cx="${cx}" cy="${dotY}" r="8.5" fill="${st.hex}" opacity="0.32" />
             <circle cx="${cx}" cy="${dotY}" r="5.5" fill="${st.hex}" />
             <text x="${cx}" y="82" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">${dayNum}</text>
           </g>
@@ -1821,7 +1889,7 @@
       switchTab('history');
     }
 
-    // --- CALENDARIO MODAL DESPLEGABLE (HOY) ---
+    // --- CALENDARIO MODAL DESPLEGABLE ---
     function openCalendarModal() {
       vibrateTap(10);
       pickerViewDate = parseLocalISODate(document.getElementById('logDateInput').value);
@@ -1878,7 +1946,7 @@
       closeCalendarModal();
     }
 
-    // --- HÁBITOS INTEGRADOS EN HOY + PESTAÑA HÁBITOS ---
+    // --- HÁBITOS ---
     function renderTodayInlineHabits() {
       const container = document.getElementById('todayHabitsInlineList');
       const dayIdx = parseInt(document.getElementById('currentDayIndex').value || 0, 10);
@@ -1892,11 +1960,11 @@
           <button type="button" onclick="toggleDay(${hIdx}, ${dayIdx})" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border text-left transition active:scale-[0.98] ${
             checked
               ? 'bg-emerald-500/25 border-emerald-400/70 text-white shadow-sm'
-              : 'bg-slate-800/80 border-slate-500/40 text-white hover:border-emerald-400/50'
+              : 'bg-slate-800/75 border-slate-500/35 text-white hover:border-emerald-400/50'
           }">
             <span class="text-xs font-semibold truncate">${escapeHtml(h.name)}</span>
             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 border ${
-              checked ? 'bg-[#46d34a] border-emerald-200 text-slate-950' : 'bg-slate-900/70 border-slate-400/60 text-transparent'
+              checked ? 'bg-[#46d34a] border-emerald-200 text-slate-950' : 'bg-slate-900/70 border-slate-400/55 text-transparent'
             }">✓</span>
           </button>
         `;
@@ -1921,14 +1989,14 @@
         const done = habits.reduce((acc, h) => acc + (h.days[dIdx] ? 1 : 0), 0);
         const pct = habits.length > 0 ? Math.round((done / habits.length) * 100) : 0;
         const dash = 88 - (88 * pct / 100);
-        const strokeColor = pct >= 80 ? '#3b82f6' : pct >= 50 ? '#46d34a' : pct > 0 ? '#eab308' : '#334155';
+        const strokeColor = pct >= 80 ? '#3b82f6' : pct >= 50 ? '#46d34a' : pct > 0 ? '#eab308' : '#2c3b59';
         const isToday = dIdx === todayIdx;
         return `
           <div class="flex flex-col items-center gap-1">
             <span class="text-[10px] font-extrabold ${isToday ? 'text-sky-300' : 'text-slate-300'}">${letter}</span>
             <div class="relative w-10 h-10 flex items-center justify-center rounded-full ${isToday ? 'bg-blue-500/20 ring-1 ring-sky-400/50' : ''}">
               <svg viewBox="0 0 36 36" class="w-9 h-9 -rotate-90">
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#2c3b59" stroke-width="3.8" />
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#23314d" stroke-width="3.8" />
                 <circle cx="18" cy="18" r="14" fill="none" stroke="${strokeColor}" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="${dash}" />
               </svg>
               <span class="absolute text-[9px] font-extrabold text-white">${pct}%</span>
@@ -1947,7 +2015,7 @@
             class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-xs font-extrabold border transition active:scale-90 flex items-center justify-center ${
               checked
                 ? 'bg-[#46d34a] text-slate-950 border-emerald-200 shadow-sm'
-                : 'bg-slate-800/90 text-slate-200 border-slate-500/50 hover:border-emerald-400'
+                : 'bg-slate-800/85 text-slate-200 border-slate-500/45 hover:border-emerald-400'
             }">
             ${DAY_INITIALS[dIndex]}
           </button>
@@ -2086,7 +2154,7 @@
       }
     }
 
-    // --- CHIPS BORRABLES CON COLOR Y CONFIRMACIÓN ---
+    // --- CHIPS BORRABLES CON CONFIRMACIÓN ---
     function createDeletableChip({ label, wrapperClass, deleteClass, onToggle, onDelete }) {
       const chip = document.createElement('div');
       chip.className = `inline-flex items-center rounded-full border transition overflow-hidden ${wrapperClass}`;
@@ -2248,8 +2316,8 @@
       showToast('No hay efectos físicos en días previos', 'ℹ️');
     }
 
-    // --- GUARDAR / ACTUALIZAR / BORRAR EN HOY ---
-    function buildDraftEntry(includeUntouchedAs5 = true) {
+    // --- GUARDADO ESTRICTO (6/6 OBLIGATORIAS EN DÍA NUEVO) ---
+    function buildDraftEntry(isExistingLegacy = false) {
       const selectedIso = document.getElementById('logDateInput').value;
       const chosenDateObj = parseLocalISODate(selectedIso);
       const dayIdx = getDayIdxFromDate(chosenDateObj);
@@ -2290,10 +2358,10 @@
         note: document.getElementById('mentalNote').value.trim()
       };
 
-      if (includeUntouchedAs5 || touchedSliders.has('energy')) {
+      if (!isExistingLegacy || touchedSliders.has('energy')) {
         entry.energy = parseInt(document.getElementById('sliderEnergy').value, 10);
       }
-      if (includeUntouchedAs5 || touchedSliders.has('stressTol')) {
+      if (!isExistingLegacy || touchedSliders.has('stressTol')) {
         entry.stressTolerance = parseInt(document.getElementById('sliderStressTol').value, 10);
       }
 
@@ -2324,43 +2392,32 @@
         ? clinicalLogs.findIndex(l => l.id === loadedLogId)
         : clinicalLogs.findIndex(l => inferISODateFromLog(l) === selectedIso);
 
-      // Si es día nuevo y no tocó ninguna escala
-      if (existingIdx === -1 && touchedSliders.size === 0) {
-        showToast('Mueve o confirma al menos una escala antes de guardar', '⚠️');
+      // En día nuevo: exigir las 6 escalas completas
+      if (existingIdx === -1 && touchedSliders.size < SLIDER_CONFIG.length) {
+        const missing = SLIDER_CONFIG.length - touchedSliders.size;
+        showToast(`Falta${missing === 1 ? '' : 'n'} ${missing} escala${missing === 1 ? '' : 's'} por completar`, '⚠️');
+        focusFirstMissingSlider();
         return;
       }
 
-      // Si es día ya existente -> confirmar actualización
+      // En día existente: confirmar actualización
       if (existingIdx !== -1) {
-        const entry = buildDraftEntry(false);
+        const entry = buildDraftEntry(true);
         openConfirmModal({
           title: 'Actualizar registro guardado',
           icon: '✏️',
-          message: `¿Deseas actualizar el registro del ${entry.dayName} ${entry.date} (nuevo puntaje: ${entry.dayScore} pts)?`,
+          message: `¿Seguro que deseas actualizar el registro del ${entry.dayName} ${entry.date} (puntuación: ${entry.dayScore} pts)?`,
           confirmLabel: 'Sí, actualizar',
           confirmClass: 'bg-emerald-600 hover:bg-emerald-500',
           altLabel: 'Guardar aparte',
           onConfirm: () => commitDailyEntry(entry, existingIdx),
-          onAlt: () => commitDailyEntry(buildDraftEntry(true), -1)
+          onAlt: () => commitDailyEntry(buildDraftEntry(false), -1)
         });
         return;
       }
 
-      // Si es día nuevo y faltan escalas por tocar -> avisar
-      const missingCount = SLIDER_CONFIG.length - touchedSliders.size;
-      const entry = buildDraftEntry(true);
-      if (missingCount > 0) {
-        openConfirmModal({
-          title: `Faltan ${missingCount} escalas por ajustar`,
-          icon: 'ℹ️',
-          message: `Las escalas pendientes se guardarán en valor neutro (5/10), resultando en ${entry.dayScore} puntos. ¿Deseas guardar así?`,
-          confirmLabel: 'Guardar igual',
-          confirmClass: 'bg-blue-600 hover:bg-blue-500',
-          onConfirm: () => commitDailyEntry(entry, -1)
-        });
-      } else {
-        commitDailyEntry(entry, -1);
-      }
+      // Día nuevo completo (6/6) -> guardar
+      commitDailyEntry(buildDraftEntry(false), -1);
     }
 
     function deleteCurrentlyLoadedDay() {
@@ -2712,7 +2769,7 @@
             </div>` : '';
 
         const eventHtml = log.eventText
-          ? `<div class="mt-2.5 p-2.5 rounded-2xl bg-slate-900/70 border border-indigo-400/25 space-y-1.5">
+          ? `<div class="mt-2.5 p-2.5 rounded-2xl bg-slate-900/75 border border-indigo-400/25 space-y-1.5">
               <div class="flex justify-between items-center gap-1 flex-wrap">
                 <span class="text-[10px] font-bold uppercase text-indigo-300">📌 ${escapeHtml(log.dayName || 'Evento')}</span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full border font-semibold ${getImpactBadgeColor(log.eventImpact)}">${escapeHtml(log.eventImpact || '')}</span>
@@ -2745,7 +2802,7 @@
                 <div class="${st.barClass} h-full rounded-full" style="width: ${sc}%"></div>
               </div>
 
-              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 text-center bg-slate-900/70 rounded-2xl p-2 mt-2.5 text-[11px]">
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 text-center bg-slate-900/75 rounded-2xl p-2 mt-2.5 text-[11px]">
                 <div><span class="text-slate-300 block text-[9px]">Sueño</span><strong class="text-sky-300">${log.sleep}/10</strong></div>
                 <div><span class="text-slate-300 block text-[9px]">Ánimo</span><strong class="text-emerald-300">${log.mood}/10</strong></div>
                 <div><span class="text-slate-300 block text-[9px]">Energía</span><strong class="text-lime-300">${energyDisplay}</strong></div>
@@ -2826,7 +2883,7 @@
         if (s.key === 'score') {
           datasets.push({
             type: 'bar', label: s.label, data: slice.map(l => calculateDayScore(l)),
-            backgroundColor: 'rgba(59, 130, 246, 0.32)', borderColor: s.color, borderWidth: 1, borderRadius: 6, yAxisID: 'y1'
+            backgroundColor: 'rgba(59, 130, 246, 0.34)', borderColor: s.color, borderWidth: 1, borderRadius: 6, yAxisID: 'y1'
           });
         } else {
           const data = slice.map(l => {
@@ -2864,7 +2921,6 @@
 
     function updateContrastEngine() {
       const sorted = getSortedLogs();
-
       const activeLogs = sorted.filter(l => l.regimen === activeRegimen);
       document.getElementById('activeRegimenStatsTitle').textContent = activeRegimen;
       document.getElementById('activeRegimenDaysCount').textContent = `${activeLogs.length} días registrados`;
@@ -3207,7 +3263,7 @@
       window.print();
     }
 
-    // --- PERSISTENCIA Y FIREBASE ---
+    // --- PERSISTENCIA Y FIREBASE (CON CONFIRMACIONES EN BOTONES MANUALES) ---
     function saveState(pushCloud = true) {
       localStorage.setItem('hc_habits_v5', JSON.stringify(habits));
       localStorage.setItem('hc_regimens_v5', JSON.stringify(regimens));
@@ -3248,6 +3304,30 @@
       localStorage.setItem('hc_cloud_key', cloudUserKey);
       updateCloudBadge();
       if (cloudUrl) await syncFromCloud(true);
+    }
+
+    function confirmSyncToCloud() {
+      if (!cloudUrl) { showToast('Primero configura la URL de la nube', '⚠️'); return; }
+      openConfirmModal({
+        title: 'Subir datos a la Nube',
+        icon: '☁️',
+        message: `¿Seguro que deseas subir los datos de este dispositivo (${clinicalLogs.length} registros en Bitácora) al perfil "${cloudUserKey}"? Esto reemplazará la copia guardada en Firebase.`,
+        confirmLabel: 'Sí, subir a la nube',
+        confirmClass: 'bg-emerald-600 hover:bg-emerald-500',
+        onConfirm: () => syncToCloud(true)
+      });
+    }
+
+    function confirmSyncFromCloud() {
+      if (!cloudUrl) { showToast('Primero configura la URL de la nube', '⚠️'); return; }
+      openConfirmModal({
+        title: 'Descargar datos desde la Nube',
+        icon: '🔄',
+        message: `¿Deseas descargar la última versión guardada en el perfil "${cloudUserKey}"? Reemplazará los datos locales actuales en este dispositivo (${clinicalLogs.length} registros).`,
+        confirmLabel: 'Sí, descargar',
+        confirmClass: 'bg-blue-600 hover:bg-blue-500',
+        onConfirm: () => syncFromCloud(true)
+      });
     }
 
     async function syncToCloud(showMsg = false) {
