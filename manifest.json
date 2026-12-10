@@ -1,0 +1,19 @@
+{
+  "name": "Panel Clínico y Hábitos",
+  "short_name": "Panel Clínico",
+  "description": "Seguimiento diario de estado de ánimo, sueño, hábitos y medicación",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050811",
+  "theme_color": "#0b152a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
