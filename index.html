@@ -3379,7 +3379,7 @@
       if (goodSleep.length >= 2 && lowSleep.length >= 2) {
         cards.push({
           icon: '🌙', title: 'Impacto del descanso (Sueño)',
-          body: `Al comparar tus días según cuánto descansaste: cuando tu sueño fue de 7 o más (${daysLabel(goodSleep.length)}), tu puntaje promedió <strong class="text-white">${Math.round(avgOf(goodSleep, calculateDayScore))} puntos</strong> y la rumiación fue de <strong class="text-sky-200">${avgOf(goodSleep, getEffectiveRumination).toFixed(1)}/10</strong>. En los días con sueño menor a 7 (${daysLabel(lowSleep.length)}), el promedio fue de <strong class="text-white">${Math.round(avgOf(lowSleep, calculateDayScore))} puntos</strong> y la rumiación subió a <strong class="text-rose-200">${avgOf(lowSleep, getEffectiveRumination).toFixed(1)}/10</strong>.`
+          body: `Al comparar tus días según cuánto descansaste: cuando tu sueño fue de 7 o más (${daysLabel(goodSleep.length)}), tu puntaje promedió <strong class="text-white">${Math.round(avgOf(goodSleep, calculateDayScore))} puntos</strong> y la rumiación fue de <strong class="text-sky-200">${avgOf(goodSleep, getEffectiveRumination).toFixed(1)}/10</strong>. En los días con sueño menor a 7 (${daysLabel(lowSleep.length)}), el promedio fue de <strong class="text-white">${Math.round(avgOf(lowSleep, calculateDayScore))} puntos</strong> y la rumiación fue de <strong class="text-rose-200">${avgOf(lowSleep, getEffectiveRumination).toFixed(1)}/10</strong>.`
         });
       } else {
         cards.push({
@@ -3458,7 +3458,7 @@
       if (highTol.length >= 2 && lowTol.length >= 2) {
         cards.push({
           icon: '🛡️', title: 'Tolerancia al estrés',
-          body: `En los días con buena tolerancia al estrés (7 o más, ${daysLabel(highTol.length)}), tu puntaje promedió <strong class="text-cyan-300">${Math.round(avgOf(highTol, calculateDayScore))} puntos</strong>, con ansiedad en <strong class="text-white">${avgOf(highTol, l => l.anxiety).toFixed(1)}/10</strong> y rumiación en <strong class="text-white">${avgOf(highTol, getEffectiveRumination).toFixed(1)}/10</strong>. En los días de menor tolerancia (menos de 7, ${daysLabel(lowTol.length)}), el puntaje bajó a <strong class="text-white">${Math.round(avgOf(lowTol, calculateDayScore))} puntos</strong>, con ansiedad en <strong class="text-amber-200">${avgOf(lowTol, l => l.anxiety).toFixed(1)}/10</strong> y rumiación en <strong class="text-rose-200">${avgOf(lowTol, getEffectiveRumination).toFixed(1)}/10</strong>.`
+          body: `En los días con buena tolerancia al estrés (7 o más, ${daysLabel(highTol.length)}), tu puntaje promedió <strong class="text-cyan-300">${Math.round(avgOf(highTol, calculateDayScore))} puntos</strong>, con ansiedad en <strong class="text-white">${avgOf(highTol, l => l.anxiety).toFixed(1)}/10</strong> y rumiación en <strong class="text-white">${avgOf(highTol, getEffectiveRumination).toFixed(1)}/10</strong>. En los días de menor tolerancia (menos de 7, ${daysLabel(lowTol.length)}), el puntaje fue de <strong class="text-white">${Math.round(avgOf(lowTol, calculateDayScore))} puntos</strong>, con ansiedad en <strong class="text-amber-200">${avgOf(lowTol, l => l.anxiety).toFixed(1)}/10</strong> y rumiación en <strong class="text-rose-200">${avgOf(lowTol, getEffectiveRumination).toFixed(1)}/10</strong>.`
         });
       } else {
         const needHigh = Math.max(0, 2 - highTol.length);
